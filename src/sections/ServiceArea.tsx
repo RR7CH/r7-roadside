@@ -189,6 +189,7 @@ function InteractiveMap() {
       <div className="absolute top-4 right-4 flex flex-col gap-2 z-10">
         <button
           onClick={locateMe}
+          aria-label="Use my current location"
           className="w-10 h-10 rounded-lg bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-rs-red transition-colors"
           title="Locate me"
         >
@@ -196,6 +197,7 @@ function InteractiveMap() {
         </button>
         <button
           onClick={dropPin}
+          aria-label="Drop a location pin"
           className="w-10 h-10 rounded-lg bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-rs-red transition-colors"
           title="Drop pin"
         >

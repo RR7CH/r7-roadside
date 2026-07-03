@@ -28,6 +28,7 @@ export default function Hero() {
     phone: '',
     location: '',
     service: '',
+    website: '',
   })
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
@@ -42,6 +43,9 @@ export default function Hero() {
 
   const submitLead = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+
+    if (form.website) return
+
     trackEvent('booking_submit_attempt', {
       service: form.service || 'not_selected',
       source: 'r7-roadside-hero',
@@ -77,7 +81,7 @@ export default function Hero() {
 
       if (!res.ok) throw new Error('lead failed')
       setStatus('sent')
-      setForm({ name: '', phone: '', location: '', service: '' })
+      setForm({ name: '', phone: '', location: '', service: '', website: '' })
       trackBookingInquiry(form.service, 'r7-roadside-hero')
     } catch {
       setStatus('error')
@@ -226,6 +230,19 @@ export default function Hero() {
                 ))}
               </select>
             </label>
+
+            <div className="absolute left-[-9999px] opacity-0" aria-hidden="true">
+              <label>
+                Website
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={(e) => setForm({ ...form, website: e.target.value })}
+                />
+              </label>
+            </div>
 
             <button
               type="submit"

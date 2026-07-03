@@ -78,13 +78,13 @@ export default function Footer() {
                 Houston, TX
               </div>
               <div className="flex items-center gap-3 pt-2">
-                <a href="https://instagram.com/r7roadside" target="_blank" rel="noopener noreferrer" className="w-9 h-9 liquid-glass rounded-lg flex items-center justify-center hover:border-rs-red transition-colors">
+                <a href="https://instagram.com/r7roadside" target="_blank" rel="noopener noreferrer" aria-label="R7 Roadside on Instagram" className="w-9 h-9 liquid-glass rounded-lg flex items-center justify-center hover:border-rs-red transition-colors">
                   <Instagram size={16} />
                 </a>
-                <a href="https://facebook.com/r7roadside" target="_blank" rel="noopener noreferrer" className="w-9 h-9 liquid-glass rounded-lg flex items-center justify-center hover:border-rs-red transition-colors">
+                <a href="https://facebook.com/r7roadside" target="_blank" rel="noopener noreferrer" aria-label="R7 Roadside on Facebook" className="w-9 h-9 liquid-glass rounded-lg flex items-center justify-center hover:border-rs-red transition-colors">
                   <Facebook size={16} />
                 </a>
-                <a href="https://g.page/r/Cd5vL8kGv5ZREBM/review" target="_blank" rel="noopener noreferrer" className="w-9 h-9 liquid-glass rounded-lg flex items-center justify-center hover:border-rs-gold transition-colors" title="Google Review">
+                <a href="https://g.page/r/Cd5vL8kGv5ZREBM/review" target="_blank" rel="noopener noreferrer" aria-label="Leave R7 Roadside a Google review" className="w-9 h-9 liquid-glass rounded-lg flex items-center justify-center hover:border-rs-gold transition-colors" title="Google Review">
                   <Star size={16} className="text-rs-gold" />
                 </a>
               </div>
