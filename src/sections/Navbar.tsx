@@ -13,11 +13,12 @@ export default function Navbar() {
   }, [])
 
   const links = [
-    { label: 'Services', href: '#services' },
-    { label: 'Coverage', href: '#coverage' },
-    { label: 'Team', href: '#team' },
-    { label: 'Reviews', href: '#reviews' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Services', href: '/services' },
+    { label: 'Pricing', href: '/plans-pricing' },
+    { label: 'Coverage', href: '/#coverage' },
+    { label: 'FAQ', href: '/faqs' },
+    { label: 'Reviews', href: '/#reviews' },
+    { label: 'Contact', href: '/contact' },
   ]
 
   return (
@@ -25,19 +26,24 @@ export default function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
+      aria-label="Main navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled ? 'bg-rs-black/95 backdrop-blur-md border-b border-rs-red/20' : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          <a href="#" className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-rs-red rounded flex items-center justify-center">
-              <span className="font-heading text-white text-lg">R7</span>
+        <div className="flex items-center justify-between h-28 lg:h-36">
+          <a href="/" className="flex items-center gap-3 group relative" aria-label="R7 Roadside home">
+            <div className="relative logo-nav-container">
+              <div className="absolute inset-0 blur-xl opacity-60 bg-rs-red/40 rounded-full scale-150" />
+              <div className="relative z-10 logo-shine rounded-xl">
+                <img
+                  src="/r7-logo.png"
+                  alt="R7 Roadside"
+                  className="h-40 lg:h-48 w-auto object-contain drop-shadow-[0_0_15px_rgba(196,30,30,0.7)] group-hover:drop-shadow-[0_0_25px_rgba(196,30,30,1)] transition-all duration-300"
+                />
+              </div>
             </div>
-            <span className="font-heading text-2xl tracking-wider text-rs-white">
-              ROADSIDE
-            </span>
           </a>
 
           <div className="hidden lg:flex items-center gap-8">
@@ -45,7 +51,7 @@ export default function Navbar() {
               <a
                 key={l.label}
                 href={l.href}
-                className="text-sm font-medium text-rs-gray hover:text-rs-white transition-colors uppercase tracking-widest"
+                className="text-sm font-medium text-rs-gray hover:text-film transition-colors uppercase tracking-widest"
               >
                 {l.label}
               </a>
@@ -54,17 +60,20 @@ export default function Navbar() {
 
           <div className="hidden lg:flex items-center gap-4">
             <a
-              href="tel:+18327191000"
+              href="tel:+13464467304"
               className="flex items-center gap-2 bg-rs-red hover:bg-rs-red-light text-white px-5 py-2.5 rounded font-semibold text-sm transition-colors"
             >
               <Phone size={16} />
-              (832) 719-1000
+              Call R7 Now
             </a>
           </div>
 
           <button
             className="lg:hidden text-rs-white"
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -74,6 +83,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -85,17 +95,17 @@ export default function Navbar() {
                   key={l.label}
                   href={l.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block text-rs-gray hover:text-rs-white py-2 uppercase tracking-widest text-sm"
+                  className="block text-rs-gray hover:text-film py-2 uppercase tracking-widest text-sm"
                 >
                   {l.label}
                 </a>
               ))}
               <a
-                href="tel:+18327191000"
+                href="tel:+13464467304"
                 className="flex items-center justify-center gap-2 bg-rs-red text-white px-5 py-3 rounded font-semibold mt-4"
               >
                 <Phone size={16} />
-                (832) 719-1000
+                (346) 446-7304
               </a>
             </div>
           </motion.div>

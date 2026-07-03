@@ -17,8 +17,8 @@ export default {
         'rs-gray': '#888888',
       },
       fontFamily: {
-        'heading': ['Bebas Neue', 'sans-serif'],
-        'body': ['Inter', 'sans-serif'],
+        'heading': ['"Racing Sans One"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

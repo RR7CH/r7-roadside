@@ -1,45 +1,20 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Truck, Battery, CircleDot, KeyRound, Fuel, Wrench } from 'lucide-react'
+import { Battery, CircleDot, Fuel, Gauge, KeyRound, Truck, Wrench } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { servicePages, servicePath, type ServiceIcon } from '../data/services'
 
-const services = [
-  {
-    icon: Truck,
-    title: 'EMERGENCY TOWING',
-    desc: 'Local and long-distance towing for cars, trucks, SUVs, and motorcycles. Flatbed and wheel-lift options available.',
-    price: 'From $75',
-  },
-  {
-    icon: Battery,
-    title: 'JUMP STARTS',
-    desc: 'Dead battery? We will get you running fast. Battery testing and replacement available on-site.',
-    price: 'From $55',
-  },
-  {
-    icon: CircleDot,
-    title: 'FLAT TIRE CHANGE',
-    desc: 'Spare tire installation or tow to nearest shop. Heavy-duty tire changes for trucks and commercial vehicles.',
-    price: 'From $50',
-  },
-  {
-    icon: KeyRound,
-    title: 'LOCKOUT SERVICE',
-    desc: 'Locked your keys in the car? Professional, damage-free entry for all makes and models.',
-    price: 'From $60',
-  },
-  {
-    icon: Fuel,
-    title: 'FUEL DELIVERY',
-    desc: 'Out of gas? We deliver enough fuel to get you to the nearest station, 24/7.',
-    price: 'From $50',
-  },
-  {
-    icon: Wrench,
-    title: 'WINCHING & RECOVERY',
-    desc: 'Stuck in a ditch, mud, or off-road? Our heavy-duty winch trucks pull you out safely.',
-    price: 'From $95',
-  },
-]
+const iconMap: Record<ServiceIcon, LucideIcon> = {
+  air: Gauge,
+  battery: Battery,
+  fuel: Fuel,
+  key: KeyRound,
+  tire: CircleDot,
+  truck: Truck,
+  wrench: Wrench,
+}
+
+const featuredSlugs = new Set(['mobile-tire-replacement', 'mobile-battery'])
 
 export default function Services() {
   const ref = useRef(null)
@@ -55,38 +30,65 @@ export default function Services() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-rs-red text-sm font-semibold uppercase tracking-[0.3em]">What We Do</span>
-          <h2 className="font-heading text-4xl sm:text-6xl mt-3 mb-4">COMPLETE ROADSIDE SOLUTIONS</h2>
-          <p className="text-rs-gray max-w-2xl mx-auto">
-            From flat tires to heavy-duty recoveries, our certified technicians handle it all. 
-            One call. Any problem. Fast solution.
+          <span className="text-film-red text-sm font-semibold uppercase tracking-[0.3em]">What We Do</span>
+          <h2 className="font-heading text-4xl sm:text-6xl mt-3 mb-4 text-film">ROADSIDE ASSISTANCE SERVICES</h2>
+          <p className="text-film-silver max-w-2xl mx-auto">
+            We offer light-duty roadside assistance services 24 hours a day, 7 days a week to residents
+            and businesses in the Houston, TX area. We also service nearby areas at an additional rate.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((s, i) => (
-            <motion.div
-              key={s.title}
+          {servicePages.map((s, i) => {
+            const Icon = iconMap[s.icon]
+            return (
+            <motion.a
+              key={s.slug}
+              href={servicePath(s)}
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="group relative bg-rs-dark border border-white/5 hover:border-rs-red/30 rounded-xl p-8 transition-all duration-300 hover:-translate-y-1"
+              transition={{ delay: i * 0.08, duration: 0.5 }}
+              className="group relative rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 liquid-glass liquid-glass-hover"
             >
+              {/* Gradient border glow on hover */}
+              <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(196,30,30,0.4) 0%, rgba(201,168,76,0.2) 50%, rgba(196,30,30,0.4) 100%)',
+                  padding: '1px',
+                  mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                  maskComposite: 'exclude',
+                  WebkitMaskComposite: 'xor',
+                }}
+              />
+
+              {/* Service image */}
+              <div className="h-40 overflow-hidden relative">
+                <img
+                  src={s.image}
+                  alt={s.cardTitle}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
+                <div className="absolute top-3 right-3 w-10 h-10 rounded-lg flex items-center justify-center backdrop-blur-md bg-white/5 group-hover:bg-rs-red/20 transition-colors border border-white/10">
+                  <Icon className="text-rs-red" size={20} />
+                </div>
+              </div>
+
+              <div className="relative p-6">
+                {featuredSlugs.has(s.slug) && (
+                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider bg-rs-red/20 text-rs-red px-2 py-0.5 rounded mb-3 backdrop-blur-sm border border-rs-red/20">
+                    Popular
+                  </span>
+                )}
+
+                <h3 className="font-heading text-xl mb-2 text-film">{s.cardTitle}</h3>
+                <p className="text-film-silver text-sm leading-relaxed mb-3">{s.summary}</p>
+                <p className="text-film-warm text-sm font-semibold">{s.price}</p>
+              </div>
+
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-rs-red/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              
-              <div className="w-12 h-12 bg-rs-red/10 rounded-lg flex items-center justify-center mb-5 group-hover:bg-rs-red/20 transition-colors">
-                <s.icon className="text-rs-red" size={24} />
-              </div>
-              
-              <h3 className="font-heading text-2xl mb-3">{s.title}</h3>
-              <p className="text-rs-gray text-sm leading-relaxed mb-4">{s.desc}</p>
-              
-              <div className="flex items-center justify-between">
-                <span className="text-rs-gold font-semibold text-sm">{s.price}</span>
-                <span className="text-xs text-rs-gray uppercase tracking-wider">24/7 Available</span>
-              </div>
-            </motion.div>
-          ))}
+            </motion.a>
+          )})}
         </div>
       </div>
     </section>

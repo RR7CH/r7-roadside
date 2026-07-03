@@ -2,19 +2,111 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="R7 Roadside — 24/7 emergency roadside assistance in Houston, TX. Towing, jump starts, tire changes, lockouts, fuel delivery. Fast response, professional service." />
-    <meta name="keywords" content="roadside assistance Houston, tow truck Houston, 24 hour towing, flat tire change, car lockout, jump start service, emergency towing" />
+    <meta name="description" content="R7 Roadside provides 24/7 emergency roadside assistance in Houston for tire changes, jump starts, lockouts, fuel delivery, and battery help." />
+    <meta name="keywords" content="roadside assistance Houston, flat tire change Houston, car lockout Houston, jump start service Houston, fuel delivery Houston, mobile tire replacement Houston" />
     <meta property="og:title" content="R7 Roadside | 24/7 Emergency Roadside Assistance Houston" />
     <meta property="og:description" content="Premium emergency roadside assistance in Houston. Fast response times, professional technicians, 24/7 availability." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.r7roadside.com" />
+    <meta property="og:image" content="https://www.r7roadside.com/hero-houston.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="R7 Roadside | 24/7 Emergency Roadside Assistance Houston" />
+    <meta name="twitter:description" content="Premium emergency roadside assistance in Houston. Fast response times, professional technicians, 24/7 availability." />
+    <meta name="twitter:image" content="https://www.r7roadside.com/hero-houston.png" />
+    <link rel="canonical" href="https://www.r7roadside.com" />
     <title>R7 Roadside | 24/7 Emergency Roadside Assistance Houston</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R7ROADSIDE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R7ROADSIDE');
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["LocalBusiness", "EmergencyService"],
+            "@id": "https://www.r7roadside.com/#business",
+            "name": "R7 Roadside",
+            "alternateName": "R7 Roadside Assistance",
+            "url": "https://www.r7roadside.com",
+            "telephone": "+1-346-446-7304",
+            "email": "dispatch@r7roadside.com",
+            "image": "https://www.r7roadside.com/hero-houston.png",
+            "logo": "https://www.r7roadside.com/r7-logo.png",
+            "priceRange": "$$",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Houston",
+              "addressRegion": "TX",
+              "addressCountry": "US"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Houston",
+                "addressRegion": "TX"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Harris County, TX"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Fort Bend County, TX"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Montgomery County, TX"
+              }
+            ],
+            "openingHours": "Mo-Su 00:00-23:59",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              }
+            ],
+            "sameAs": [
+              "https://instagram.com/r7roadside",
+              "https://facebook.com/r7roadside"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "R7 Roadside Services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Towing" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Jump Start" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lockout" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tire Change" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fuel Delivery" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Battery Help" } }
+              ]
+            }
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-rs-red focus:text-white focus:px-4 focus:py-2 focus:rounded focus:font-bold">Skip to content</a>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
