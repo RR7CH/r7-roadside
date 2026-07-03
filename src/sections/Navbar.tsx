@@ -13,6 +13,7 @@ export default function Navbar() {
   }, [])
 
   const links = [
+    { label: 'Book', href: '/book' },
     { label: 'Services', href: '/services' },
     { label: 'Pricing', href: '/plans-pricing' },
     { label: 'Coverage', href: '/#coverage' },

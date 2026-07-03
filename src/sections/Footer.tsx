@@ -99,6 +99,7 @@ export default function Footer() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-rs-gray">
             <a href="/about-us" className="hover:text-rs-white transition-colors">About</a>
+            <a href="/book" className="hover:text-rs-white transition-colors">Book</a>
             <a href="/faqs" className="hover:text-rs-white transition-colors">FAQ</a>
             <a href="/jobs" className="hover:text-rs-white transition-colors">Jobs</a>
             <a href="/privacy-policy" className="hover:text-rs-white transition-colors">Privacy</a>

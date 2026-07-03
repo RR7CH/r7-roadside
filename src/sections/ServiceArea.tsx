@@ -12,7 +12,10 @@ const HOUSTON_CENTER = { lat: 29.7604, lng: -95.3698 }
 const SERVICE_RADIUS_MILES = 20
 
 // @ts-ignore - Google Maps loaded via script tag
-const gmaps = (): any => (window as any).google?.maps
+const gmaps = (): any => {
+  const maps = (window as any).google?.maps
+  return maps && typeof maps.Map === 'function' ? maps : null
+}
 
 function InteractiveMap() {
   const mapRef = useRef<HTMLDivElement>(null)
@@ -20,27 +23,39 @@ function InteractiveMap() {
   const [userMarker, setUserMarker] = useState<any>(null)
   const [eta, setEta] = useState<string | null>(null)
   const [scriptLoaded, setScriptLoaded] = useState(false)
+  const [mapUnavailable, setMapUnavailable] = useState(false)
 
   useEffect(() => {
     if (gmaps()) {
       setScriptLoaded(true)
       return
     }
+    const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim()
+    if (!apiKey) {
+      setMapUnavailable(true)
+      return
+    }
     const existing = document.querySelector('script[data-google-maps]')
     if (existing) {
-      existing.addEventListener('load', () => setScriptLoaded(true))
+      existing.addEventListener('load', () => {
+        if (gmaps()) setScriptLoaded(true)
+        else setMapUnavailable(true)
+      })
       return
     }
     const script = document.createElement('script')
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ''}&libraries=geometry`
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry&loading=async`
     script.async = true
     script.defer = true
     script.dataset.googleMaps = 'true'
     script.onerror = () => {
-      setScriptLoaded(true)
+      setMapUnavailable(true)
     }
     document.head.appendChild(script)
-    script.addEventListener('load', () => setScriptLoaded(true))
+    script.addEventListener('load', () => {
+      if (gmaps()) setScriptLoaded(true)
+      else setMapUnavailable(true)
+    })
   }, [])
 
   useEffect(() => {
@@ -153,13 +168,24 @@ function InteractiveMap() {
     <div className="relative w-full h-full min-h-[400px] rounded-2xl overflow-hidden border border-white/10 liquid-glass">
       <div ref={mapRef} className="absolute inset-0" />
 
-      {!scriptLoaded && (
+      {mapUnavailable && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 p-6 text-center backdrop-blur-sm">
+          <MapPin size={48} className="mb-4 text-rs-red" />
+          <p className="font-heading text-xl text-rs-white">Greater Houston Coverage</p>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-rs-gray">
+            R7 serves Houston and nearby communities. Call dispatch with your location for the fastest coverage and ETA confirmation.
+          </p>
+        </div>
+      )}
+
+      {!scriptLoaded && !mapUnavailable && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm">
           <MapPin size={48} className="text-rs-red mb-4 animate-bounce" />
           <p className="text-rs-white font-heading text-xl">Loading Houston Map...</p>
         </div>
       )}
 
+      {!mapUnavailable && (
       <div className="absolute top-4 right-4 flex flex-col gap-2 z-10">
         <button
           onClick={locateMe}
@@ -176,6 +202,7 @@ function InteractiveMap() {
           <MapPin size={18} />
         </button>
       </div>
+      )}
 
       {eta && (
         <motion.div

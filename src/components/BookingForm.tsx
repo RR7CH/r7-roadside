@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { AlertCircle, CheckCircle, Send } from 'lucide-react'
-import { trackBookingError, trackBookingInquiry } from '../utils/analytics'
+import { trackBookingError, trackBookingInquiry, trackEvent } from '../utils/analytics'
 
 const serviceOptions = [
   'Towing',
@@ -39,9 +39,20 @@ const labelClass = 'mb-2 block text-xs font-black uppercase tracking-[0.16em] te
 export default function BookingForm({ source, className = '', submitLabel = 'Book R7 Service' }: BookingFormProps) {
   const [form, setForm] = useState<BookingFormState>(initialForm)
   const [status, setStatus] = useState<BookingStatus>('idle')
+  const hasTrackedStart = useRef(false)
+  const noteId = `${source}-booking-note`
 
   const updateField = (field: keyof BookingFormState, value: string) => {
     setForm((current) => ({ ...current, [field]: value }))
+  }
+
+  const trackFormStart = () => {
+    if (hasTrackedStart.current) return
+    hasTrackedStart.current = true
+    trackEvent('booking_form_started', {
+      source,
+      page_path: window.location.pathname,
+    })
   }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -49,10 +60,16 @@ export default function BookingForm({ source, className = '', submitLabel = 'Boo
 
     if (form.website) return
 
+    trackEvent('booking_submit_attempt', {
+      service: form.serviceNeeded || 'not_selected',
+      source,
+      page_path: window.location.pathname,
+    })
+
     const webhookUrl = import.meta.env.VITE_ZAPIER_WEBHOOK_URL?.trim()
     if (!webhookUrl) {
       setStatus('error')
-      trackBookingError()
+      trackBookingError(source)
       return
     }
 
@@ -80,16 +97,20 @@ export default function BookingForm({ source, className = '', submitLabel = 'Boo
 
       setStatus('success')
       setForm(initialForm)
-      trackBookingInquiry(form.serviceNeeded)
+      trackBookingInquiry(form.serviceNeeded, source)
     } catch {
       setStatus('error')
-      trackBookingError()
+      trackBookingError(source)
     }
   }
 
   if (status === 'success') {
     return (
-      <div className={`liquid-glass border border-rs-gold/30 rounded-xl p-8 text-center ${className}`}>
+      <div
+        role="status"
+        aria-live="polite"
+        className={`liquid-glass border border-rs-gold/30 rounded-xl p-8 text-center ${className}`}
+      >
         <CheckCircle className="mx-auto mb-4 text-rs-gold" size={48} />
         <h3 className="font-heading text-2xl text-rs-white">Booking Request Received</h3>
         <p className="mx-auto mt-3 max-w-xl text-rs-white/70">
@@ -107,14 +128,27 @@ export default function BookingForm({ source, className = '', submitLabel = 'Boo
   }
 
   return (
-    <form onSubmit={handleSubmit} className={`liquid-glass rounded-xl p-6 sm:p-8 ${className}`}>
+    <form
+      onSubmit={handleSubmit}
+      onFocusCapture={trackFormStart}
+      aria-describedby={noteId}
+      aria-busy={status === 'submitting'}
+      className={`liquid-glass rounded-xl p-6 sm:p-8 ${className}`}
+    >
       <div className="space-y-5">
         {status === 'error' && (
-          <div className="flex items-start gap-2 rounded-lg border border-rs-red/25 bg-rs-red/10 p-3 text-sm font-bold text-rs-red">
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-lg border border-rs-red/25 bg-rs-red/10 p-3 text-sm font-bold text-rs-red"
+          >
             <AlertCircle className="mt-0.5 shrink-0" size={16} />
             Form delivery is not confirmed. Please call (346) 446-7304 for immediate roadside help.
           </div>
         )}
+
+        <p id={noteId} className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm font-bold text-rs-white/68">
+          Takes about 30 seconds. R7 uses these details only to contact you about this roadside request.
+        </p>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="block">
@@ -135,6 +169,7 @@ export default function BookingForm({ source, className = '', submitLabel = 'Boo
             <input
               required
               type="tel"
+              inputMode="tel"
               autoComplete="tel"
               value={form.phoneNumber}
               onChange={(event) => updateField('phoneNumber', event.target.value)}

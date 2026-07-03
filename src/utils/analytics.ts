@@ -4,15 +4,17 @@ export function trackEvent(eventName: string, params: GtagParams = {}) {
   window.gtag('event', eventName, params)
 }
 
-export function trackBookingInquiry(serviceType: string) {
+export function trackBookingInquiry(serviceType: string, source?: string) {
   trackEvent('booking_inquiry', {
     service: serviceType,
+    source,
     page_path: window.location.pathname,
   })
 }
 
-export function trackBookingError() {
+export function trackBookingError(source?: string) {
   trackEvent('booking_error', {
+    source,
     page_path: window.location.pathname,
   })
 }

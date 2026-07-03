@@ -1,6 +1,7 @@
-import { FormEvent, useRef, useState } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { AlertTriangle, Clock, MapPin, Phone, Send, ShieldCheck, Star } from 'lucide-react'
+import { trackBookingError, trackBookingInquiry, trackEvent } from '../utils/analytics'
 
 const services = [
   'Flat tire / spare install',
@@ -20,6 +21,7 @@ const proof = [
 
 export default function Hero() {
   const ref = useRef(null)
+  const hasTrackedStart = useRef(false)
   const inView = useInView(ref, { once: true })
   const [form, setForm] = useState({
     name: '',
@@ -29,19 +31,46 @@ export default function Hero() {
   })
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
+  const trackFormStart = () => {
+    if (hasTrackedStart.current) return
+    hasTrackedStart.current = true
+    trackEvent('booking_form_started', {
+      source: 'r7-roadside-hero',
+      page_path: window.location.pathname,
+    })
+  }
+
   const submitLead = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    trackEvent('booking_submit_attempt', {
+      service: form.service || 'not_selected',
+      source: 'r7-roadside-hero',
+      page_path: window.location.pathname,
+    })
+
+    const webhookUrl = import.meta.env.VITE_ZAPIER_WEBHOOK_URL?.trim()
+    if (!webhookUrl) {
+      setStatus('error')
+      trackBookingError('r7-roadside-hero')
+      return
+    }
+
     setStatus('sending')
 
     try {
-      const res = await fetch('/api/lead', {
+      const res = await fetch(webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          ...form,
-          urgency: 'emergency',
+          fullName: form.name,
+          phoneNumber: form.phone,
+          serviceNeeded: form.service,
+          vehicleYearMakeModel: 'Not provided from homepage quick form',
+          currentLocation: form.location,
           message: 'Submitted from hero dispatch form',
           source: 'r7-roadside-hero',
+          destinationSheet: 'R7 Bookings',
+          pagePath: window.location.pathname,
           capturedAt: new Date().toISOString(),
         }),
       })
@@ -49,8 +78,10 @@ export default function Hero() {
       if (!res.ok) throw new Error('lead failed')
       setStatus('sent')
       setForm({ name: '', phone: '', location: '', service: '' })
+      trackBookingInquiry(form.service, 'r7-roadside-hero')
     } catch {
       setStatus('error')
+      trackBookingError('r7-roadside-hero')
     }
   }
 
@@ -138,12 +169,17 @@ export default function Hero() {
             </div>
           </div>
 
-          <form onSubmit={submitLead} className="space-y-4">
+          <form onSubmit={submitLead} onFocusCapture={trackFormStart} aria-busy={status === 'sending'} className="space-y-4">
+            <p className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm font-bold text-rs-white/68">
+              Takes about 30 seconds. R7 uses these details only to contact you about this roadside request.
+            </p>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-2 block text-xs font-black uppercase tracking-[0.16em] text-rs-white/58">Name</span>
                 <input
                   required
+                  type="text"
+                  autoComplete="name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-rs-white outline-none transition-colors placeholder:text-rs-white/38 focus:border-rs-red"
@@ -155,6 +191,8 @@ export default function Hero() {
                 <input
                   required
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-rs-white outline-none transition-colors placeholder:text-rs-white/38 focus:border-rs-red"
@@ -199,13 +237,13 @@ export default function Hero() {
             </button>
 
             {status === 'sent' && (
-              <p className="rounded-lg border border-rs-gold/30 bg-rs-gold/10 px-4 py-3 text-sm font-bold text-rs-gold">
+              <p role="status" aria-live="polite" className="rounded-lg border border-rs-gold/30 bg-rs-gold/10 px-4 py-3 text-sm font-bold text-rs-gold">
                 Request received. For fastest response, call the dispatch line now.
               </p>
             )}
 
             {status === 'error' && (
-              <p className="rounded-lg border border-rs-red/30 bg-rs-red/10 px-4 py-3 text-sm font-bold text-rs-red">
+              <p role="alert" className="rounded-lg border border-rs-red/30 bg-rs-red/10 px-4 py-3 text-sm font-bold text-rs-red">
                 Form delivery is not confirmed. Call (346) 446-7304 for immediate help.
               </p>
             )}

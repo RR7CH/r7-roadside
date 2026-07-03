@@ -26,8 +26,12 @@ export default function GoogleMap() {
 
     const script = document.createElement('script')
     script.id = 'google-maps-script'
-    const apiKey = (import.meta as any).env?.VITE_GOOGLE_MAPS_API_KEY || ''
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places`
+    const apiKey = (import.meta as any).env?.VITE_GOOGLE_MAPS_API_KEY?.trim() || ''
+    if (!apiKey) {
+      setMapLoaded(true)
+      return
+    }
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&loading=async`
     script.async = true
     script.defer = true
     script.onload = initMap
