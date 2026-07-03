@@ -3,7 +3,6 @@ import Navbar from './sections/Navbar'
 import Hero from './sections/Hero'
 import WhyUs from './sections/WhyUs'
 import Services from './sections/Services'
-import WorldCupTraffic from './sections/WorldCupTraffic'
 import LeadForm from './sections/LeadForm'
 import Reviews from './sections/Reviews'
 import ServiceArea from './sections/ServiceArea'
@@ -175,7 +174,8 @@ function buildStructuredData(route: Route) {
       serviceType: route.service.navLabel,
       offers: {
         '@type': 'Offer',
-        priceSpecification: route.service.price,
+        priceCurrency: 'USD',
+        description: route.service.price,
         availability: 'https://schema.org/InStock',
         url: canonicalUrl,
       },
@@ -273,9 +273,8 @@ function HomePage() {
       <Hero />
       <WhyUs />
       <Services />
-      <WorldCupTraffic />
-      <WebsitePackages />
       <Reviews />
+      <WebsitePackages />
       <LeadForm />
       <ServiceArea />
     </>

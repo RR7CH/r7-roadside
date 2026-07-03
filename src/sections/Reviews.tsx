@@ -1,6 +1,8 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Star, Quote } from 'lucide-react'
+import { Quote, Star } from 'lucide-react'
+
+const mapsUrl = 'https://maps.app.goo.gl/BoTEuozy3qtYYqKt5'
 
 const reviews = [
   {
@@ -47,51 +49,83 @@ const reviews = [
   },
 ]
 
+const marqueeReviews = [...reviews, ...reviews]
+const averageRating = reviews.reduce((total, review) => total + review.rating, 0) / reviews.length
+
 export default function Reviews() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="reviews" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="reviews" className="relative overflow-hidden py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="mb-14 text-center"
         >
           <span className="text-film-red text-sm font-semibold uppercase tracking-[0.3em]">Testimonials</span>
           <h2 className="font-heading text-4xl sm:text-6xl mt-3 mb-4 text-film">WHAT OUR CUSTOMERS SAY</h2>
+          <div className="mx-auto mt-5 flex max-w-max flex-wrap items-center justify-center gap-3 rounded-xl border border-rs-gold/20 bg-rs-gold/10 px-5 py-3 text-sm font-bold text-rs-white">
+            <span className="flex items-center gap-1 text-rs-gold">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <Star key={index} className="fill-rs-gold text-rs-gold" size={16} />
+              ))}
+            </span>
+            <span>{averageRating.toFixed(1)} average rating</span>
+            <span className="text-film-silver">{reviews.length} featured reviews</span>
+            <span className="text-film-silver">Based on Google customer feedback</span>
+          </div>
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex text-sm font-black uppercase tracking-[0.16em] text-rs-gold transition-colors hover:text-rs-gold-light hover:underline"
+          >
+            Read more reviews on Google
+          </a>
         </motion.div>
+      </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {reviews.map((r, i) => (
-            <motion.div
-              key={r.name}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.08 }}
-              className="liquid-glass rounded-xl p-6 relative group liquid-glass-hover"
+      <div className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#050505] to-transparent sm:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#050505] to-transparent sm:w-32" />
+        <div className="animate-marquee flex flex-nowrap">
+          {marqueeReviews.map((review, index) => (
+            <article
+              key={`${review.name}-${index}`}
+              className="liquid-glass relative mx-4 w-80 shrink-0 rounded-xl p-6"
             >
-              <Quote className="absolute top-4 right-4 text-rs-red/20 group-hover:text-rs-red/30 transition-colors" size={32} />
-
-              <div className="flex items-center gap-1 mb-3">
-                {Array.from({ length: r.rating }).map((_, j) => (
-                  <Star key={j} className="text-rs-gold fill-rs-gold" size={14} />
+              <Quote
+                className="absolute right-4 top-4 text-rs-red/20"
+                size={32}
+                aria-hidden="true"
+              />
+              <div className="mb-3 flex items-center gap-1">
+                {Array.from({ length: review.rating }).map((_, starIndex) => (
+                  <Star
+                    key={starIndex}
+                    className="fill-rs-gold text-rs-gold"
+                    size={14}
+                    aria-hidden="true"
+                  />
                 ))}
               </div>
 
-              <p className="text-film-silver text-sm leading-relaxed mb-4">{r.text}</p>
+              <p className="mb-5 min-h-[104px] text-sm leading-relaxed text-film-silver">{review.text}</p>
 
-              <div className="flex items-center justify-between pt-4 border-t border-white/5">
+              <div className="flex items-center justify-between gap-4 border-t border-white/5 pt-4">
                 <div>
-                  <div className="font-heading text-sm text-film">{r.name}</div>
-                  <div className="text-xs text-film-silver">{r.location}</div>
+                  <div className="font-heading text-sm text-film">{review.name}</div>
+                  <div className="text-xs text-film-silver">{review.location}</div>
                 </div>
-                <span className="text-xs text-film-red bg-rs-red/10 px-2 py-1 rounded backdrop-blur-sm">{r.service}</span>
+                <span className="rounded bg-rs-red/10 px-2 py-1 text-xs font-bold text-rs-red">
+                  {review.service}
+                </span>
               </div>
-            </motion.div>
+            </article>
           ))}
         </div>
       </div>
