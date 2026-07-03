@@ -1,5 +1,3 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
 import { Quote, Star } from 'lucide-react'
 
 const mapsUrl = 'https://maps.app.goo.gl/BoTEuozy3qtYYqKt5'
@@ -53,19 +51,10 @@ const marqueeReviews = [...reviews, ...reviews]
 const averageRating = reviews.reduce((total, review) => total + review.rating, 0) / reviews.length
 
 export default function Reviews() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-100px' })
-
   return (
     <section id="reviews" className="relative overflow-hidden py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-14 text-center"
-        >
+        <div className="mb-14 text-center">
           <span className="text-film-red text-sm font-semibold uppercase tracking-[0.3em]">Testimonials</span>
           <h2 className="font-heading text-4xl sm:text-6xl mt-3 mb-4 text-film">WHAT OUR CUSTOMERS SAY</h2>
           <div className="mx-auto mt-5 flex max-w-max flex-wrap items-center justify-center gap-3 rounded-xl border border-rs-gold/20 bg-rs-gold/10 px-5 py-3 text-sm font-bold text-rs-white">
@@ -86,7 +75,7 @@ export default function Reviews() {
           >
             Read more reviews on Google
           </a>
-        </motion.div>
+        </div>
       </div>
 
       <div className="relative overflow-hidden">
