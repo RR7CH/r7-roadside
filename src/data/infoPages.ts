@@ -38,7 +38,7 @@ export const infoPages: InfoPage[] = [
   {
     slug: 'faqs',
     navLabel: "FAQ's",
-    metaTitle: "Roadside Assistance FAQ's Houston | R7 Roadside",
+    metaTitle: 'Roadside Assistance FAQs Houston | R7 Roadside Help',
     metaDescription:
       'Answers to common R7 Roadside Assistance questions about pricing, wait times, mobile tires, battery replacement, payments, and insurance reimbursement.',
     h1: 'Frequently Asked Questions',
@@ -96,7 +96,7 @@ export const infoPages: InfoPage[] = [
   {
     slug: 'contact',
     navLabel: 'Contact',
-    metaTitle: 'Contact R7 Roadside Assistance | Houston Dispatch',
+    metaTitle: 'Contact R7 Roadside Assistance | Houston Dispatch 24/7',
     metaDescription:
       'Call or request R7 Roadside Assistance in Houston for tire changes, jump starts, lockouts, fuel delivery, mobile tires, and battery help.',
     h1: 'Contact R7 Roadside Assistance',
@@ -120,7 +120,7 @@ export const infoPages: InfoPage[] = [
   {
     slug: 'plans-pricing',
     navLabel: 'Plans & Pricing',
-    metaTitle: 'Roadside Assistance Pricing Houston | R7 Roadside',
+    metaTitle: 'Roadside Assistance Pricing Houston | R7 Roadside Help',
     metaDescription:
       'Roadside assistance pricing in Houston for tire changes, jump starts, lockouts, fuel delivery, battery service, and mobile tire replacement.',
     h1: 'Roadside Assistance Plans and Pricing',
@@ -151,7 +151,7 @@ export const infoPages: InfoPage[] = [
   {
     slug: 'jobs',
     navLabel: 'Jobs',
-    metaTitle: 'Roadside Assistance Jobs Houston | R7 Roadside',
+    metaTitle: 'Roadside Assistance Jobs Houston | Join R7 Roadside',
     metaDescription:
       'Interested in roadside assistance work in Houston? Contact R7 Roadside about technician and roadside service opportunities.',
     h1: 'Roadside Assistance Jobs',
@@ -196,9 +196,9 @@ export const infoPages: InfoPage[] = [
   {
     slug: 'privacy-policy',
     navLabel: 'Privacy Policy',
-    metaTitle: 'Privacy Policy | R7 Roadside Assistance',
+    metaTitle: 'Privacy Policy for R7 Roadside Assistance | Houston TX',
     metaDescription:
-      'Privacy policy for R7 Roadside Assistance website visitors and roadside service request form submissions.',
+      'R7 Roadside Assistance privacy policy explains how Houston website visitor and roadside service request information is collected, used, and protected.',
     h1: 'Privacy Policy',
     summary:
       'This page explains how basic contact and service request information is handled when customers use the R7 website.',

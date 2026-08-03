@@ -1,12 +1,13 @@
 import { Phone } from 'lucide-react'
-import type { InfoPage as InfoPageData } from '../data/infoPages'
+import { getInfoPageBySlug } from '../data/infoPages'
 import LeadForm from '../sections/LeadForm'
 
 type InfoPageProps = {
-  page: InfoPageData
+  slug: string
 }
 
-export default function InfoPage({ page }: InfoPageProps) {
+export default function InfoPage({ slug }: InfoPageProps) {
+  const page = getInfoPageBySlug(slug)!
   return (
     <>
       <section className="relative overflow-hidden pt-36 lg:pt-44">

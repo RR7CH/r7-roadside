@@ -39,8 +39,11 @@ export default function Navbar() {
               <div className="absolute inset-0 blur-xl opacity-60 bg-rs-red/40 rounded-full scale-150" />
               <div className="relative z-10 logo-shine rounded-xl">
                 <img
-                  src="/r7-logo.png"
+                  src="/r7-logo.webp"
                   alt="R7 Roadside"
+                  width="704"
+                  height="1521"
+                  decoding="async"
                   className="h-40 lg:h-48 w-auto object-contain drop-shadow-[0_0_15px_rgba(196,30,30,0.7)] group-hover:drop-shadow-[0_0_25px_rgba(196,30,30,1)] transition-all duration-300"
                 />
               </div>

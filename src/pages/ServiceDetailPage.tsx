@@ -14,10 +14,11 @@ const iconMap: Record<ServiceIcon, LucideIcon> = {
 }
 
 type ServiceDetailPageProps = {
-  service: ServicePage
+  slug: string
 }
 
-export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
+export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
+  const service = servicePages.find((item) => item.slug === slug) as ServicePage
   const Icon = iconMap[service.icon]
   const related = service.relatedSlugs
     .map((slug) => servicePages.find((item) => item.slug === slug))
@@ -64,7 +65,14 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
 
           <div className="overflow-hidden rounded-xl border border-white/12 bg-[#080808]/82 shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl">
             <div className="relative h-72 overflow-hidden sm:h-96">
-              <img src={service.image} alt={service.cardTitle} className="h-full w-full object-cover" />
+              <img
+                src={service.image}
+                alt={service.cardTitle}
+                width="400"
+                height="300"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/28 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 rounded-lg border border-rs-gold/25 bg-black/68 p-5 backdrop-blur-md">
                 <p className="text-xs font-black uppercase tracking-[0.18em] text-rs-gold">Typical starting point</p>

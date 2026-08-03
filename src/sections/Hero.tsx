@@ -93,7 +93,7 @@ export default function Hero() {
     <section ref={ref} className="relative min-h-screen overflow-hidden pt-28 lg:pt-36">
       <div className="absolute inset-0 z-[1]">
         <div
-          className="absolute inset-0 bg-[url('/hero-houston.png')] bg-cover bg-bottom"
+          className="absolute inset-0 bg-[url('/hero-houston.webp')] bg-cover bg-bottom"
           style={{ opacity: 0.62, filter: 'saturate(1.1) contrast(1.1)' }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/92 via-[#050505]/62 to-[#050505]/18" />

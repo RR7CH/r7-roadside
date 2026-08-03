@@ -1,4 +1,19 @@
 {
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/battery-change", "destination": "/mobile-battery", "permanent": true },
+    { "source": "/lockout-sevices", "destination": "/lockout-services", "permanent": true },
+    { "source": "/car-unlocking-services", "destination": "/lockout-services", "permanent": true },
+    { "source": "/flat-tire-change", "destination": "/tire-change", "permanent": true },
+    { "source": "/flat-tire-repair", "destination": "/tire-repair", "permanent": true },
+    { "source": "/jumpstarts", "destination": "/jump-start", "permanent": true },
+    { "source": "/jump-start-service", "destination": "/jump-start", "permanent": true },
+    { "source": "/heavy-duty-jump", "destination": "/heavy-duty-jumpstart", "permanent": true },
+    { "source": "/heavy-duty-jump-start", "destination": "/heavy-duty-jumpstart", "permanent": true },
+    { "source": "/gas-delivery", "destination": "/fuel-delivery", "permanent": true },
+    { "source": "/air-delivery", "destination": "/air-delivery-services", "permanent": true },
+    { "source": "/lug-nut-removal", "destination": "/stripped-lug-nut-removal", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -24,15 +39,6 @@
           "value": "camera=(), microphone=(), payment=(), usb=(), bluetooth=(), geolocation=(self)"
         }
       ]
-    }
-  ],
-  "routes": [
-    {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/.*",
-      "dest": "/index.html"
     }
   ]
 }

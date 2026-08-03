@@ -68,6 +68,9 @@ export default function Chatbot() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setOpen(!open)}
+        aria-label={open ? 'Close R7 roadside chat' : 'Open R7 roadside chat'}
+        aria-expanded={open}
+        aria-controls="r7-chat-panel"
         className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-rs-red hover:bg-rs-red-light rounded-full flex items-center justify-center shadow-lg shadow-rs-red/30 transition-colors"
       >
         {open ? <X className="text-white" size={24} /> : <MessageCircle className="text-white" size={24} />}
@@ -76,6 +79,9 @@ export default function Chatbot() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="r7-chat-panel"
+            role="dialog"
+            aria-label="R7 roadside chat assistant"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -135,6 +141,7 @@ export default function Chatbot() {
             <div className="p-3 border-t border-white/10 flex gap-2">
               <input
                 type="text"
+                aria-label="Message R7 roadside assistant"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && sendMessage(input)}
@@ -143,6 +150,7 @@ export default function Chatbot() {
               />
               <button
                 onClick={() => sendMessage(input)}
+                aria-label="Send chat message"
                 className="w-9 h-9 bg-rs-red hover:bg-rs-red-light rounded-lg flex items-center justify-center transition-colors"
               >
                 <Send className="text-white" size={16} />

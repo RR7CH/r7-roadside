@@ -65,6 +65,10 @@ export default function ServicesHubPage() {
                     <img
                       src={service.image}
                       alt={service.cardTitle}
+                      width="400"
+                      height="300"
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />

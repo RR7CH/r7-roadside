@@ -1,5 +1,5 @@
 import { Phone, Mail, MapPin, Instagram, Facebook, ArrowUp, Star } from 'lucide-react'
-import { servicePages, servicePath } from '../data/services'
+import { serviceLinks } from '../data/siteLinks'
 
 export default function Footer() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -16,8 +16,12 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-4">
               <div className="relative group">
                 <img
-                  src="/r7-logo.png"
+                  src="/r7-logo.webp"
                   alt="R7 Roadside"
+                  width="704"
+                  height="1521"
+                  loading="lazy"
+                  decoding="async"
                   className="h-16 w-auto object-contain mb-4 drop-shadow-[0_0_16px_rgba(196,30,30,0.5)]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out pointer-events-none" />
@@ -31,12 +35,12 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-heading text-lg mb-4 text-film">Services</h4>
+            <h2 className="font-heading text-lg mb-4 text-film">Services</h2>
             <ul className="space-y-2 text-sm text-film-silver">
-              {servicePages.map((service) => (
+              {serviceLinks.map((service) => (
                 <li key={service.slug}>
-                  <a href={servicePath(service)} className="hover:text-rs-white transition-colors">
-                    {service.navLabel}
+                  <a href={`/${service.slug}`} className="hover:text-rs-white transition-colors">
+                    {service.label}
                   </a>
                 </li>
               ))}
@@ -45,7 +49,7 @@ export default function Footer() {
 
           {/* Service Area */}
           <div>
-            <h4 className="font-heading text-lg mb-4 text-film">Cities Served</h4>
+            <h2 className="font-heading text-lg mb-4 text-film">Cities Served</h2>
             <ul className="space-y-2 text-sm text-film-silver">
               <li>Houston, TX</li>
               <li>Spring, TX</li>
@@ -59,7 +63,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-heading text-lg mb-4 text-film">Contact</h4>
+            <h2 className="font-heading text-lg mb-4 text-film">Contact</h2>
             <div className="space-y-3 text-sm">
               <a href="tel:+13464467304" className="flex items-center gap-2 text-film-silver hover:text-rs-white transition-colors">
                 <Phone size={14} className="text-rs-red" />
@@ -102,6 +106,7 @@ export default function Footer() {
             <a href="/book" className="hover:text-rs-white transition-colors">Book</a>
             <a href="/faqs" className="hover:text-rs-white transition-colors">FAQ</a>
             <a href="/jobs" className="hover:text-rs-white transition-colors">Jobs</a>
+            <a href="/insurance-roadside-assistance" className="hover:text-rs-white transition-colors">Insurance Help</a>
             <a href="/privacy-policy" className="hover:text-rs-white transition-colors">Privacy</a>
             <button
               onClick={scrollToTop}
