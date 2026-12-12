@@ -66,17 +66,10 @@ export default function BookingForm({ source, className = '', submitLabel = 'Boo
       page_path: window.location.pathname,
     })
 
-    const webhookUrl = import.meta.env.VITE_ZAPIER_WEBHOOK_URL?.trim()
-    if (!webhookUrl) {
-      setStatus('error')
-      trackBookingError(source)
-      return
-    }
-
     setStatus('submitting')
 
     try {
-      const response = await fetch(webhookUrl, {
+      const response = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -87,13 +80,12 @@ export default function BookingForm({ source, className = '', submitLabel = 'Boo
           currentLocation: form.currentLocation,
           message: form.message,
           source,
-          destinationSheet: 'R7 Bookings',
           pagePath: window.location.pathname,
-          capturedAt: new Date().toISOString(),
+          website: form.website,
         }),
       })
 
-      if (!response.ok) throw new Error('Zapier webhook failed')
+      if (!response.ok) throw new Error('Lead delivery failed')
 
       setStatus('success')
       setForm(initialForm)

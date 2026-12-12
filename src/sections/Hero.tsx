@@ -52,30 +52,20 @@ export default function Hero() {
       page_path: window.location.pathname,
     })
 
-    const webhookUrl = import.meta.env.VITE_ZAPIER_WEBHOOK_URL?.trim()
-    if (!webhookUrl) {
-      setStatus('error')
-      trackBookingError('r7-roadside-hero')
-      return
-    }
-
     setStatus('sending')
 
     try {
-      const res = await fetch(webhookUrl, {
+      const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fullName: form.name,
           phoneNumber: form.phone,
           serviceNeeded: form.service,
-          vehicleYearMakeModel: 'Not provided from homepage quick form',
           currentLocation: form.location,
-          message: 'Submitted from hero dispatch form',
           source: 'r7-roadside-hero',
-          destinationSheet: 'R7 Bookings',
           pagePath: window.location.pathname,
-          capturedAt: new Date().toISOString(),
+          website: form.website,
         }),
       })
 
