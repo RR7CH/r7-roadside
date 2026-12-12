@@ -1,8 +1,9 @@
+import { brandName } from './data/brand'
 import { getInfoPageBySlug, infoPages } from './data/infoPages'
 import { getServiceBySlug, servicePages, servicePath, type ServicePage } from './data/services'
 
 export const siteUrl = 'https://www.r7roadside.com'
-const socialImage = `${siteUrl}/hero-houston.png`
+const socialImage = `${siteUrl}/r7-social.jpg`
 
 type SeoFields = {
   title: string
@@ -26,14 +27,14 @@ function cleanPath(pathname: string) {
 
 function resolveSeoRoute(pathname: string): SeoRoute {
   const path = cleanPath(pathname)
-  const slug = path.replace(/^\//, '')
+  const slug = path === '/faq' ? 'faqs' : path.replace(/^\//, '')
 
   if (path === '/') {
     return {
       kind: 'home',
-      title: 'R7 Roadside | 24/7 Emergency Roadside Assistance Houston',
+      title: `Houston & Humble Roadside Help | ${brandName}`,
       description:
-        'R7 Roadside provides 24/7 emergency roadside assistance in Houston for tire changes, jump starts, lockouts, fuel delivery, and battery help.',
+        'R7 Roadside Assistance provides 24/7 mobile tire, battery, lockout, and fuel help in Houston and Humble. Call for an upfront quote.',
       canonicalPath: '/',
     }
   }
@@ -41,7 +42,7 @@ function resolveSeoRoute(pathname: string): SeoRoute {
   if (path === '/services') {
     return {
       kind: 'services',
-      title: 'Roadside Assistance Services Houston | R7 Roadside',
+      title: `24/7 Houston Roadside Services | ${brandName}`,
       description:
         'View R7 Roadside Assistance services in Houston, including tire changes, mobile tire replacement, jump starts, lockouts, fuel delivery, and battery service.',
       canonicalPath: '/services',
@@ -51,9 +52,9 @@ function resolveSeoRoute(pathname: string): SeoRoute {
   if (path === '/book') {
     return {
       kind: 'book',
-      title: 'Book Roadside Assistance Houston | R7 Roadside 24/7',
+      title: `Book 24/7 Houston Roadside Help | ${brandName}`,
       description:
-        'Book R7 Roadside Service online for towing, jump starts, lockouts, tire changes, fuel delivery, winch outs, and other Houston roadside help.',
+        'Contact R7 Roadside Assistance online for towing, jump starts, lockouts, tire changes, fuel delivery, winch outs, and other Houston roadside help.',
       canonicalPath: '/book',
     }
   }
@@ -120,7 +121,7 @@ function buildStructuredData(route: SeoRoute) {
       name: route.service.navLabel,
       description: route.service.metaDescription,
       provider: { '@id': `${siteUrl}/#business` },
-      areaServed: 'Houston, TX',
+      areaServed: ['Houston, TX', 'Humble, TX'],
       serviceType: route.service.navLabel,
       offers: {
         '@type': 'Offer',

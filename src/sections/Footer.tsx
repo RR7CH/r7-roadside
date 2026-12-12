@@ -1,119 +1,76 @@
-import { Phone, Mail, MapPin, Instagram, Facebook, ArrowUp, Star } from 'lucide-react'
-import { serviceLinks } from '../data/siteLinks'
+import { ArrowUp, Facebook, Instagram, Mail, Phone, Star } from 'lucide-react'
+import { brandMark, brandName, dispatchNumber, dispatchTel } from '../data/brand'
+import { coreServiceLinks } from '../data/siteLinks'
+
+const quickLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Service Areas', href: '/service-areas' },
+  { label: 'FAQ', href: '/faqs' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'About', href: '/about-us' },
+  { label: 'Book', href: '/book' },
+  { label: 'Pricing', href: '/plans-pricing' },
+  { label: 'Reviews', href: '/#reviews' },
+]
 
 export default function Footer() {
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
-
   return (
-    <footer className="relative border-t border-white/5 pt-16 pb-8">
-      {/* Subtle city fade at footer */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Brand */}
+    <footer className="site-footer border-t-2 border-rs-red bg-rs-black pt-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="relative group">
-                <img
-                  src="/r7-logo.webp"
-                  alt="R7 Roadside"
-                  width="704"
-                  height="1521"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-16 w-auto object-contain mb-4 drop-shadow-[0_0_16px_rgba(196,30,30,0.5)]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out pointer-events-none" />
-              </div>
-            </div>
-            <p className="text-film-silver text-sm leading-relaxed">
-              Houston's premier emergency roadside response team. Available 24/7/365 for tire changes,
-              jump starts, battery replacement, lockouts, and fuel delivery.
+            <a href="/" className="mb-4 inline-flex items-center gap-3 font-heading text-xl font-extrabold">
+              <img src={brandMark} alt="" width={386} height={326} loading="lazy" className="h-12 w-12 rounded border border-rs-red/60 bg-rs-dark object-contain p-1.5" />
+              {brandName}
+            </a>
+            <p className="text-sm leading-relaxed text-rs-gray">
+              24/7 mobile roadside assistance in Houston, Humble, and along surrounding highways.
             </p>
           </div>
 
-          {/* Services */}
           <div>
-            <h2 className="font-heading text-lg mb-4 text-film">Services</h2>
-            <ul className="space-y-2 text-sm text-film-silver">
-              {serviceLinks.map((service) => (
-                <li key={service.slug}>
-                  <a href={`/${service.slug}`} className="hover:text-rs-white transition-colors">
-                    {service.label}
-                  </a>
-                </li>
+            <h2 className="mb-4 text-xl">Services</h2>
+            <ul className="space-y-2 text-sm text-rs-gray">
+              {coreServiceLinks.map(({ slug, label }) => (
+                <li key={slug}><a href={`/${slug}`} className="hover:text-rs-white hover:underline">{label}</a></li>
               ))}
             </ul>
           </div>
 
-          {/* Service Area */}
           <div>
-            <h2 className="font-heading text-lg mb-4 text-film">Cities Served</h2>
-            <ul className="space-y-2 text-sm text-film-silver">
-              <li>Houston, TX</li>
-              <li>Spring, TX</li>
-              <li>Katy, TX</li>
-              <li>Porter, TX</li>
-              <li>Dayton, TX</li>
-              <li>Baytown, TX</li>
-              <li>and surrounding areas</li>
+            <h2 className="mb-4 text-xl">Quick Links</h2>
+            <ul className="space-y-2 text-sm text-rs-gray">
+              {quickLinks.map(({ label, href }) => (
+                <li key={href}><a href={href} className="hover:text-rs-white hover:underline">{label}</a></li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h2 className="font-heading text-lg mb-4 text-film">Contact</h2>
-            <div className="space-y-3 text-sm">
-              <a href="tel:+13464467304" className="flex items-center gap-2 text-film-silver hover:text-rs-white transition-colors">
-                <Phone size={14} className="text-rs-red" />
-                (346) 446-7304
-              </a>
-              <a href="tel:+13462731662" className="flex items-center gap-2 text-film-silver hover:text-rs-white transition-colors">
-                <Phone size={14} className="text-rs-red" />
-                (346) 273-1662
-              </a>
-              <div className="flex items-center gap-2 text-film-silver">
-                <Mail size={14} className="text-rs-red" />
-                dispatch@r7roadside.com
-              </div>
-              <div className="flex items-center gap-2 text-film-silver">
-                <MapPin size={14} className="text-rs-red" />
-                Houston, TX
-              </div>
-              <div className="flex items-center gap-3 pt-2">
-                <a href="https://instagram.com/r7roadside" target="_blank" rel="noopener noreferrer" aria-label="R7 Roadside on Instagram" className="w-9 h-9 liquid-glass rounded-lg flex items-center justify-center hover:border-rs-red transition-colors">
-                  <Instagram size={16} />
-                </a>
-                <a href="https://facebook.com/r7roadside" target="_blank" rel="noopener noreferrer" aria-label="R7 Roadside on Facebook" className="w-9 h-9 liquid-glass rounded-lg flex items-center justify-center hover:border-rs-red transition-colors">
-                  <Facebook size={16} />
-                </a>
-                <a href="https://g.page/r/Cd5vL8kGv5ZREBM/review" target="_blank" rel="noopener noreferrer" aria-label="Leave R7 Roadside a Google review" className="w-9 h-9 liquid-glass rounded-lg flex items-center justify-center hover:border-rs-gold transition-colors" title="Google Review">
-                  <Star size={16} className="text-rs-gold" />
-                </a>
-              </div>
+            <h2 className="mb-4 text-xl">24/7 Dispatch</h2>
+            <a href={dispatchTel} className="call-cta gap-2 px-4 text-xl">
+              <Phone size={17} aria-hidden="true" /> {dispatchNumber}
+            </a>
+            <a href="mailto:dispatch@r7roadside.com" className="mt-4 flex items-center gap-2 break-all text-sm text-rs-gray hover:text-rs-white">
+              <Mail size={15} className="shrink-0" aria-hidden="true" /> dispatch@r7roadside.com
+            </a>
+            <a href="/" className="mt-3 inline-block text-sm text-rs-gray hover:underline">www.r7roadside.com</a>
+            <div className="mt-4 flex gap-2">
+              <a href="https://instagram.com/r7roadside" target="_blank" rel="noopener noreferrer" aria-label={`${brandName} on Instagram`} className="liquid-glass grid h-9 w-9 place-items-center rounded-lg"><Instagram size={16} /></a>
+              <a href="https://facebook.com/r7roadside" target="_blank" rel="noopener noreferrer" aria-label={`${brandName} on Facebook`} className="liquid-glass grid h-9 w-9 place-items-center rounded-lg"><Facebook size={16} /></a>
+              <a href="https://g.page/r/Cd5vL8kGv5ZREBM/review" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review" className="liquid-glass grid h-9 w-9 place-items-center rounded-lg"><Star size={16} /></a>
             </div>
           </div>
         </div>
-
-        {/* Bottom bar */}
-        <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-rs-gray">
-            © 2026 R7 Roadside Assistance. All rights reserved. Trained professionals and insured.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-rs-gray">
-            <a href="/about-us" className="hover:text-rs-white transition-colors">About</a>
-            <a href="/book" className="hover:text-rs-white transition-colors">Book</a>
-            <a href="/faqs" className="hover:text-rs-white transition-colors">FAQ</a>
-            <a href="/jobs" className="hover:text-rs-white transition-colors">Jobs</a>
-            <a href="/insurance-roadside-assistance" className="hover:text-rs-white transition-colors">Insurance Help</a>
-            <a href="/privacy-policy" className="hover:text-rs-white transition-colors">Privacy</a>
-            <button
-              onClick={scrollToTop}
-              className="flex items-center gap-2 hover:text-rs-white transition-colors"
-            >
-              Back to top
-              <ArrowUp size={14} />
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-rs-gray">
+          <p>© 2026 {brandName}. All rights reserved. Trained professionals and insured.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="/jobs" className="hover:underline">Jobs</a>
+            <a href="/insurance-roadside-assistance" className="hover:underline">Insurance Help</a>
+            <a href="/privacy-policy" className="hover:underline">Privacy</a>
+            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="inline-flex items-center gap-1 hover:underline">
+              Back to top <ArrowUp size={14} aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -97,6 +97,9 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://www.r7roadside.com/service-areas</loc>
+  </url>
+  <url>
     <loc>https://www.r7roadside.com/contact</loc>
     <lastmod>2026-06-15</lastmod>
     <changefreq>monthly</changefreq>

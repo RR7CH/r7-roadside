@@ -15,7 +15,7 @@ export const infoPages: InfoPage[] = [
   {
     slug: 'about-us',
     navLabel: 'About Us',
-    metaTitle: 'About R7 Roadside Assistance | Houston Roadside Help',
+    metaTitle: 'About Our Houston Roadside Team | R7 Roadside Assistance',
     metaDescription:
       'Learn about R7 Roadside Assistance, a Houston roadside response team helping with tire changes, jump starts, lockouts, fuel delivery, and battery service.',
     h1: 'About R7 Roadside Assistance',
@@ -37,8 +37,8 @@ export const infoPages: InfoPage[] = [
   },
   {
     slug: 'faqs',
-    navLabel: "FAQ's",
-    metaTitle: 'Roadside Assistance FAQs Houston | R7 Roadside Help',
+    navLabel: 'FAQ',
+    metaTitle: 'Houston Roadside Assistance FAQ | R7 Roadside Assistance',
     metaDescription:
       'Answers to common R7 Roadside Assistance questions about pricing, wait times, mobile tires, battery replacement, payments, and insurance reimbursement.',
     h1: 'Frequently Asked Questions',
@@ -51,6 +51,14 @@ export const infoPages: InfoPage[] = [
       },
     ],
     faqs: [
+      {
+        question: 'Do I need a membership?',
+        answer: 'No. R7 Roadside Assistance is pay-per-service, and dispatch confirms your quote before sending help.',
+      },
+      {
+        question: 'Which payment methods do you accept?',
+        answer: 'Ask dispatch to confirm the current payment options when you call for your quote.',
+      },
       {
         question: 'How much do minor roadside services cost?',
         answer:
@@ -94,9 +102,29 @@ export const infoPages: InfoPage[] = [
     ],
   },
   {
+    slug: 'service-areas',
+    navLabel: 'Service Areas',
+    metaTitle: 'Houston & Humble Service Areas | R7 Roadside Assistance',
+    metaDescription: 'Check 24/7 roadside coverage from R7 Roadside Assistance across Houston, Humble, nearby communities and major highways. Call for current availability.',
+    h1: 'Houston & Surrounding Coverage Areas',
+    summary: 'Mobile roadside dispatch across Houston, Humble, and major Greater Houston corridors, 24 hours a day.',
+    sections: [
+      {
+        title: 'Humble & Northeast Houston',
+        body: 'Tell dispatch your cross streets, nearest exit, or a landmark near your vehicle.',
+        bullets: ['George Bush Intercontinental Airport area', 'US-59 / I-69, FM 1960, and Beltway 8', 'Kingwood, Atascocita, and nearby neighborhoods'],
+      },
+      {
+        title: 'Greater Houston',
+        body: 'Coverage and arrival times depend on technician availability and your exact location.',
+        bullets: ['Spring, Aldine, and Greenspoint', 'Northshore and Downtown Houston', 'I-45 and surrounding highway corridors'],
+      },
+    ],
+  },
+  {
     slug: 'contact',
     navLabel: 'Contact',
-    metaTitle: 'Contact R7 Roadside Assistance | Houston Dispatch 24/7',
+    metaTitle: 'Contact Houston Dispatch 24/7 | R7 Roadside Assistance',
     metaDescription:
       'Call or request R7 Roadside Assistance in Houston for tire changes, jump starts, lockouts, fuel delivery, mobile tires, and battery help.',
     h1: 'Contact R7 Roadside Assistance',
@@ -104,9 +132,9 @@ export const infoPages: InfoPage[] = [
       'For the fastest roadside response, call dispatch. You can also send your location through the site form for a quote.',
     sections: [
       {
-        title: 'Dispatch lines',
+        title: 'Call 24/7 dispatch',
         body:
-          'Call (346) 446-7304 for immediate help. The dispatch line listed on the existing R7 site is (346) 273-1662. Use the phone option when you are actively stranded.',
+          'Use the tap-to-call number at the top of this page for immediate help. Dispatch will confirm availability, the estimated arrival time, and your quote.',
         bullets: ['Open 24/7', 'Houston and surrounding areas', 'Quote confirmed before dispatch'],
       },
       {
@@ -120,7 +148,7 @@ export const infoPages: InfoPage[] = [
   {
     slug: 'plans-pricing',
     navLabel: 'Plans & Pricing',
-    metaTitle: 'Roadside Assistance Pricing Houston | R7 Roadside Help',
+    metaTitle: 'Houston Roadside Service Pricing | R7 Roadside Assistance',
     metaDescription:
       'Roadside assistance pricing in Houston for tire changes, jump starts, lockouts, fuel delivery, battery service, and mobile tire replacement.',
     h1: 'Roadside Assistance Plans and Pricing',
@@ -151,7 +179,7 @@ export const infoPages: InfoPage[] = [
   {
     slug: 'jobs',
     navLabel: 'Jobs',
-    metaTitle: 'Roadside Assistance Jobs Houston | Join R7 Roadside',
+    metaTitle: 'Roadside Technician Jobs Houston | R7 Roadside Assistance',
     metaDescription:
       'Interested in roadside assistance work in Houston? Contact R7 Roadside about technician and roadside service opportunities.',
     h1: 'Roadside Assistance Jobs',
@@ -174,7 +202,7 @@ export const infoPages: InfoPage[] = [
   {
     slug: 'insurance-roadside-assistance',
     navLabel: 'Insurance Help',
-    metaTitle: 'Insurance Roadside Assistance Receipts | R7 Roadside',
+    metaTitle: 'Houston Insurance Reimbursement | R7 Roadside Assistance',
     metaDescription:
       'Need help now but plan to request insurance reimbursement? R7 provides roadside service receipts customers can submit when eligible.',
     h1: 'Have Insurance and Need Roadside Assistance?',
@@ -196,7 +224,7 @@ export const infoPages: InfoPage[] = [
   {
     slug: 'privacy-policy',
     navLabel: 'Privacy Policy',
-    metaTitle: 'Privacy Policy for R7 Roadside Assistance | Houston TX',
+    metaTitle: 'Houston Website Privacy Policy | R7 Roadside Assistance',
     metaDescription:
       'R7 Roadside Assistance privacy policy explains how Houston website visitor and roadside service request information is collected, used, and protected.',
     h1: 'Privacy Policy',
@@ -231,7 +259,7 @@ export const infoPages: InfoPage[] = [
     sections: [
       {
         title: 'Fastest next step',
-        body: 'Call (346) 446-7304 if you are stranded now. Phone dispatch is the fastest path for active roadside emergencies.',
+        body: 'Tap to call dispatch if you are stranded now. Phone dispatch is the fastest path for active roadside emergencies.',
       },
     ],
     sitemap: false,

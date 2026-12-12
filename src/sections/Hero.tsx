@@ -1,22 +1,16 @@
+import { dispatchNumber, dispatchTel } from '../data/brand'
 import { useRef, useState, type FormEvent } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { AlertTriangle, Clock, MapPin, Phone, Send, ShieldCheck, Star } from 'lucide-react'
+import { coreServiceLinks } from '../data/siteLinks'
 import { trackBookingError, trackBookingInquiry, trackEvent } from '../utils/analytics'
 
-const services = [
-  'Flat tire / spare install',
-  'Mobile tire replacement',
-  'Jump start',
-  'Vehicle lockout',
-  'Fuel delivery',
-  'Battery replacement',
-  'Stripped lug nut removal',
-]
+const services = coreServiceLinks.map(({ label }) => label)
 
 const proof = [
   { label: 'Open 24/7', value: 'day or night', icon: Clock },
   { label: 'Houston dispatch', value: 'local coverage', icon: MapPin },
-  { label: 'Quote first', value: 'no surprises', icon: ShieldCheck },
+  { label: 'Quote first', value: 'no membership required', icon: ShieldCheck },
 ]
 
 export default function Hero() {
@@ -52,7 +46,7 @@ export default function Hero() {
       page_path: window.location.pathname,
     })
 
-    const webhookUrl = import.meta.env.VITE_ZAPIER_WEBHOOK_URL?.trim()
+    const webhookUrl = import.meta.env.VITE_ZAPIER_WEBHOOK_URL?.trim() || '/api/lead'
     if (!webhookUrl) {
       setStatus('error')
       trackBookingError('r7-roadside-hero')
@@ -90,17 +84,8 @@ export default function Hero() {
   }
 
   return (
-    <section ref={ref} className="relative min-h-screen overflow-hidden pt-28 lg:pt-36">
-      <div className="absolute inset-0 z-[1]">
-        <div
-          className="absolute inset-0 bg-[url('/hero-houston.webp')] bg-cover bg-bottom"
-          style={{ opacity: 0.62, filter: 'saturate(1.1) contrast(1.1)' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/92 via-[#050505]/62 to-[#050505]/18" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/38 via-transparent to-[#050505]" />
-      </div>
-
-      <div className="relative z-10 mx-auto grid min-h-[calc(100vh-9rem)] max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.02fr_0.78fr] lg:px-8">
+    <section ref={ref} className="relative overflow-hidden border-b border-rs-red/30 bg-gradient-to-br from-rs-dark to-rs-black">
+      <div className="relative z-10 mx-auto grid lg:min-h-[calc(100svh-6rem)] max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.02fr_0.78fr] lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -112,40 +97,29 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rs-red opacity-75" />
               <span className="relative inline-flex h-3 w-3 rounded-full bg-rs-red" />
             </span>
-            Emergency roadside dispatch
+            24/7 Emergency Dispatch · Greater Houston
           </div>
 
-          <h1 className="font-heading text-[4.1rem] leading-[0.84] tracking-tight text-rs-white sm:text-8xl lg:text-[8.6rem]">
-            STUCK IN
-            <br />
-            <span className="text-film-warm">HOUSTON?</span>
+          <h1 className="text-5xl font-extrabold uppercase italic leading-[0.93] tracking-tight text-rs-white sm:text-7xl lg:text-[6.4rem]">
+            Stuck on the road in Houston? We’re on the way.
           </h1>
 
-          <p className="mt-7 max-w-2xl text-xl leading-relaxed text-rs-white/84 sm:text-2xl">
-            R7 comes to your location for flats, lockouts, jump starts, fuel delivery, and battery help.
-            Call now or send your location and we will confirm the quote before dispatch.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-rs-gray">
+            R7 Roadside Assistance dispatches mobile help across Houston and Humble. Call for tire, battery, lockout, or fuel service and get a quote before dispatch.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="tel:+13464467304"
-              className="inline-flex min-h-[58px] items-center justify-center gap-3 rounded-lg bg-rs-red px-7 text-lg font-black text-white shadow-[0_18px_45px_rgba(196,30,30,0.35)] transition-transform hover:-translate-y-0.5"
-            >
-              <Phone size={22} />
-              Call (346) 446-7304
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={dispatchTel} className="call-cta gap-2 px-5 text-xl">
+              <Phone size={19} aria-hidden="true" />
+              <span>Call for a Quote: <span className="whitespace-nowrap">{dispatchNumber}</span></span>
             </a>
-            <a
-              href="#contact"
-              className="inline-flex min-h-[58px] items-center justify-center rounded-lg border border-white/18 bg-black/36 px-7 text-lg font-black text-white backdrop-blur-md transition-colors hover:border-rs-gold/60"
-            >
-              Request Quote
-            </a>
+            <a href="/services" className="secondary-cta px-5 text-sm">View All Services</a>
           </div>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {proof.map((item) => (
               <div key={item.label} className="rounded-lg border border-white/10 bg-black/38 p-4 backdrop-blur-md">
-                <item.icon className="mb-3 text-rs-gold" size={22} />
+                <item.icon className="mb-3 text-rs-white" size={22} />
                 <div className="text-sm font-black uppercase tracking-[0.14em] text-rs-white">{item.label}</div>
                 <div className="mt-1 text-sm text-rs-white/62">{item.value}</div>
               </div>
@@ -157,15 +131,15 @@ export default function Hero() {
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.65, delay: 0.12 }}
-          className="rounded-xl border border-white/12 bg-[#080808]/82 p-5 shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl sm:p-7"
+          className="rounded-xl border border-white/12 bg-rs-dark p-5 shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl sm:p-7"
         >
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.22em] text-rs-red">Get help now</p>
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-rs-white">Get help now</p>
               <h2 className="mt-2 font-heading text-3xl text-rs-white">Send Dispatch Details</h2>
             </div>
-            <div className="rounded-lg border border-rs-gold/25 bg-rs-gold/10 px-3 py-2 text-right">
-              <div className="flex items-center justify-end gap-1 text-rs-gold">
+            <div className="rounded-lg border border-rs-red/25 bg-rs-black/60 px-3 py-2 text-right">
+              <div className="flex items-center justify-end gap-1 text-rs-white">
                 <Star size={14} fill="currentColor" />
                 <span className="font-black">4.9</span>
               </div>
@@ -254,19 +228,19 @@ export default function Hero() {
             </button>
 
             {status === 'sent' && (
-              <p role="status" aria-live="polite" className="rounded-lg border border-rs-gold/30 bg-rs-gold/10 px-4 py-3 text-sm font-bold text-rs-gold">
-                Request received. For fastest response, call the dispatch line now.
+              <p role="status" aria-live="polite" className="rounded-lg border border-rs-red/30 bg-rs-black/60 px-4 py-3 text-sm font-bold text-rs-white">
+                Request received. For the fastest response, <a className="underline" href={dispatchTel}>call {dispatchNumber}</a>.
               </p>
             )}
 
             {status === 'error' && (
-              <p role="alert" className="rounded-lg border border-rs-red/30 bg-rs-red/10 px-4 py-3 text-sm font-bold text-rs-red">
-                Form delivery is not confirmed. Call (346) 446-7304 for immediate help.
+              <p role="alert" className="rounded-lg border border-rs-red/30 bg-rs-red/10 px-4 py-3 text-sm font-bold text-rs-white">
+                Form delivery is not confirmed. <a className="underline" href={dispatchTel}>Call {dispatchNumber}</a> for immediate help.
               </p>
             )}
 
             <div className="flex items-start gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4 text-sm text-rs-white/66">
-              <AlertTriangle className="mt-0.5 shrink-0 text-rs-gold" size={18} />
+              <AlertTriangle className="mt-0.5 shrink-0 text-rs-white" size={18} />
               R7 is roadside help, not emergency medical or police response. Call 911 for dangerous or life-threatening situations.
             </div>
           </form>

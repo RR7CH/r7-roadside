@@ -10,8 +10,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <WhyUs />
       <Services />
+      <WhyUs />
       <Reviews />
       <WebsitePackages />
       <LeadForm />

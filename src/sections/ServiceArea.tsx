@@ -1,3 +1,4 @@
+import { dispatchNumber, dispatchTel } from '../data/brand'
 import { useRef, useState, useEffect, useCallback } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { MapPin, Navigation, Phone, Crosshair, Clock } from 'lucide-react'
@@ -65,25 +66,25 @@ function InteractiveMap() {
       center: HOUSTON_CENTER,
       zoom: 10,
       styles: [
-        { elementType: 'geometry', stylers: [{ color: '#0a0a0a' }] },
-        { elementType: 'labels.text.stroke', stylers: [{ color: '#0a0a0a' }] },
-        { elementType: 'labels.text.fill', stylers: [{ color: '#888888' }] },
-        { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#c9a84c' }] },
+        { elementType: 'geometry', stylers: [{ color: '#0D0E10' }] },
+        { elementType: 'labels.text.stroke', stylers: [{ color: '#0D0E10' }] },
+        { elementType: 'labels.text.fill', stylers: [{ color: '#8E959E' }] },
+        { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#8E959E' }] },
         { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#1a1a1a' }] },
-        { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#0a0a0a' }] },
+        { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#0D0E10' }] },
         { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#2a2a2a' }] },
         { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0d1b2a' }] },
-        { featureType: 'poi', elementType: 'geometry', stylers: [{ color: '#111111' }] },
+        { featureType: 'poi', elementType: 'geometry', stylers: [{ color: '#16181D' }] },
       ],
       disableDefaultUI: true,
       zoomControl: true,
     })
 
     new (gmaps()).Circle({
-      strokeColor: '#c41e1e',
+      strokeColor: '#D91B24',
       strokeOpacity: 0.6,
       strokeWeight: 2,
-      fillColor: '#c41e1e',
+      fillColor: '#D91B24',
       fillOpacity: 0.08,
       map: gMap,
       center: HOUSTON_CENTER,
@@ -96,12 +97,12 @@ function InteractiveMap() {
       icon: {
         path: gmaps().SymbolPath.CIRCLE,
         scale: 8,
-        fillColor: '#c41e1e',
+        fillColor: '#D91B24',
         fillOpacity: 1,
         strokeColor: '#fff',
         strokeWeight: 2,
       },
-      title: 'R7 Roadside HQ',
+      title: 'R7 Roadside Assistance',
     })
 
     setMap(gMap)
@@ -122,7 +123,7 @@ function InteractiveMap() {
       icon: {
         path: gmaps().SymbolPath.BACKWARD_CLOSED_ARROW,
         scale: 6,
-        fillColor: '#c9a84c',
+        fillColor: '#8E959E',
         fillOpacity: 1,
         strokeColor: '#fff',
         strokeWeight: 2,
@@ -210,11 +211,11 @@ function InteractiveMap() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute top-4 left-4 bg-black/60 backdrop-blur-sm border border-rs-gold/30 rounded-lg px-4 py-3 z-10"
+          className="absolute top-4 left-4 bg-black/60 backdrop-blur-sm border border-rs-red/30 rounded-lg px-4 py-3 z-10"
         >
           <div className="flex items-center gap-2">
-            <Clock size={16} className="text-rs-gold" />
-            <span className="text-sm font-bold text-rs-gold">{eta}</span>
+            <Clock size={16} className="text-rs-white" />
+            <span className="font-heading text-xl font-extrabold text-rs-white">{eta}</span>
           </div>
         </motion.div>
       )}
@@ -224,7 +225,7 @@ function InteractiveMap() {
           <div className="w-3 h-3 bg-rs-red rounded-full animate-pulse" />
           <span className="text-sm font-semibold">{SERVICE_RADIUS_MILES}-Mile Service Radius</span>
         </div>
-        <p className="text-xs text-rs-gray mt-1">Avg response: 15-25 minutes</p>
+        <p className="text-xs text-rs-gray mt-1">Call dispatch for current availability</p>
       </div>
     </div>
   )
@@ -257,8 +258,7 @@ export default function ServiceArea() {
           <span className="text-film-red text-sm font-semibold uppercase tracking-[0.3em]">Coverage</span>
           <h2 className="font-heading text-4xl sm:text-6xl mt-3 mb-4 text-film">GREATER HOUSTON AREA</h2>
           <p className="text-film-silver max-w-2xl mx-auto">
-            From downtown to the suburbs, we cover all of Harris County and surrounding areas.
-            Drop your pin to see estimated response time.
+            We cover Houston, Humble, and neighboring communities. Drop a pin for a map estimate, or call dispatch for a current ETA.
           </p>
         </motion.div>
 
@@ -301,11 +301,11 @@ export default function ServiceArea() {
                 Not sure if we cover your location? Call us — we likely do.
               </p>
               <a
-                href="tel:+13464467304"
-                className="inline-flex items-center gap-2 text-rs-red font-semibold text-sm hover:underline"
+                href={dispatchTel}
+                className="call-cta gap-2 px-5 text-xl"
               >
                 <Phone size={14} />
-                (346) 446-7304
+                {dispatchNumber}
               </a>
             </div>
           </motion.div>

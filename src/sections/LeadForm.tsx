@@ -1,3 +1,4 @@
+import { dispatchNumber, dispatchTel } from '../data/brand'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Phone, Mail, MapPin } from 'lucide-react'
@@ -35,27 +36,15 @@ export default function LeadForm() {
             <div>
               <h3 className="font-heading text-2xl mb-6">Call Us Now</h3>
               <a
-                href="tel:+13464467304"
-                className="flex items-center gap-4 liquid-glass rounded-xl p-5 mb-4 group liquid-glass-hover"
+                href={dispatchTel}
+                className="group flex items-center gap-4 rounded-xl p-5 liquid-glass liquid-glass-hover"
               >
                 <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, rgba(196,30,30,0.3) 0%, rgba(196,30,30,0.6) 100%)' }}>
                   <Phone className="text-white" size={24} />
                 </div>
                 <div>
-                  <div className="text-xs text-rs-gray uppercase tracking-wider">Primary Dispatch</div>
-                  <div className="font-heading text-2xl text-rs-white">(346) 446-7304</div>
-                </div>
-              </a>
-              <a
-                href="tel:+13462731662"
-                className="flex items-center gap-4 liquid-glass rounded-xl p-5 group liquid-glass-hover"
-              >
-                <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, rgba(196,30,30,0.3) 0%, rgba(196,30,30,0.6) 100%)' }}>
-                  <Phone className="text-white" size={24} />
-                </div>
-                <div>
-                  <div className="text-xs text-rs-gray uppercase tracking-wider">Alternate Line</div>
-                  <div className="font-heading text-2xl text-rs-white">(346) 273-1662</div>
+                  <div className="text-xs text-rs-gray uppercase tracking-wider">24/7 Dispatch</div>
+                  <div className="font-heading text-2xl font-extrabold text-rs-gold">{dispatchNumber}</div>
                 </div>
               </a>
             </div>
@@ -76,7 +65,7 @@ export default function LeadForm() {
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-rs-gray">Every Day</span>
-                  <span className="text-rs-gold">Open 24/7</span>
+                  <span className="text-rs-white">Open 24/7</span>
                 </div>
               </div>
             </div>

@@ -1,3 +1,4 @@
+import { dispatchNumber, dispatchTel } from '../data/brand'
 import { Battery, CircleDot, Fuel, Gauge, KeyRound, Phone, Truck, Wrench } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import LeadForm from '../sections/LeadForm'
@@ -26,18 +27,18 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden pt-36 lg:pt-44">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/42 via-transparent to-[#050505]" />
+      <section className="relative overflow-hidden pt-2 lg:pt-6">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/42 via-transparent to-rs-black" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[1.02fr_0.82fr] lg:px-8">
           <div>
             <nav aria-label="Breadcrumb" className="mb-7 text-sm font-bold uppercase tracking-[0.16em] text-rs-white/58">
               <a href="/" className="hover:text-rs-white">Home</a>
-              <span className="mx-3 text-rs-red">/</span>
+              <span className="mx-3 text-rs-white">/</span>
               <a href="/services" className="hover:text-rs-white">Services</a>
             </nav>
 
             <div className="mb-6 inline-flex items-center gap-3 rounded-lg border border-rs-red/30 bg-rs-red/14 px-4 py-3 text-sm font-black uppercase tracking-[0.16em] text-rs-white">
-              <Icon size={18} className="text-rs-gold" />
+              <Icon size={18} className="text-rs-white" />
               {service.navLabel}
             </div>
 
@@ -48,22 +49,22 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
-                href="tel:+13464467304"
-                className="inline-flex min-h-[58px] items-center justify-center gap-3 rounded-lg bg-rs-red px-7 text-lg font-black text-white shadow-[0_18px_45px_rgba(196,30,30,0.35)] transition-transform hover:-translate-y-0.5"
+                href={dispatchTel}
+                className="call-cta gap-2 px-5 text-xl"
               >
                 <Phone size={22} />
-                Call (346) 446-7304
+                Call {dispatchNumber}
               </a>
               <a
                 href="#contact"
-                className="inline-flex min-h-[58px] items-center justify-center rounded-lg border border-white/18 bg-black/36 px-7 text-lg font-black text-white backdrop-blur-md transition-colors hover:border-rs-gold/60"
+                className="secondary-cta px-7 text-base"
               >
                 Request Quote
               </a>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-white/12 bg-[#080808]/82 shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl">
+          <div className="overflow-hidden rounded-xl border border-white/12 bg-rs-dark shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl">
             <div className="relative h-72 overflow-hidden sm:h-96">
               <img
                 src={service.image}
@@ -73,9 +74,9 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                 decoding="async"
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/28 to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 rounded-lg border border-rs-gold/25 bg-black/68 p-5 backdrop-blur-md">
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-rs-gold">Typical starting point</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-rs-black via-rs-black/28 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 rounded-lg border border-rs-red/25 bg-black/68 p-5 backdrop-blur-md">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-rs-white">Typical starting point</p>
                 <p className="mt-2 text-2xl font-black text-rs-white">{service.price}</p>
               </div>
             </div>
@@ -120,8 +121,8 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
               <h2 className="font-heading text-4xl text-film sm:text-5xl">COMMON QUESTIONS</h2>
               <p className="mt-3 max-w-2xl text-film-silver">Answers specific to this roadside service.</p>
             </div>
-            <a href="/faqs" className="text-sm font-black uppercase tracking-[0.16em] text-rs-gold hover:text-rs-white">
-              View all FAQ's
+            <a href="/faqs" className="text-sm font-black uppercase tracking-[0.16em] text-rs-white hover:text-rs-white">
+              View all FAQs
             </a>
           </div>
 
@@ -142,7 +143,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {related.map((item) => (
               <a key={item.slug} href={servicePath(item)} className="group liquid-glass liquid-glass-hover rounded-xl p-6 transition-transform hover:-translate-y-1">
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-rs-gold">{item.price}</p>
+                <p className="text-xs font-black uppercase tracking-[0.16em] text-rs-white">{item.price}</p>
                 <h3 className="mt-3 font-heading text-2xl text-film">{item.cardTitle}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-film-silver">{item.summary}</p>
               </a>

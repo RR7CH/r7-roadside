@@ -14,109 +14,98 @@
 @tailwind utilities;
 
 @layer base {
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("/fonts/barlow-700.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("/fonts/barlow-800.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("/fonts/barlow-800-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 800;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: Inter;
+    src: url("/fonts/inter.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
   }
   body {
     @apply text-rs-white font-body antialiased;
-    background: #050505;
+    @apply bg-rs-black;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading tracking-wide;
+    @apply font-heading font-extrabold tracking-wide;
+  }
+}
+
+@layer components {
+  .call-cta {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-rs-gold font-heading font-extrabold text-rs-black transition-colors hover:bg-rs-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rs-white;
+  }
+
+  .secondary-cta {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-white/30 bg-rs-dark font-semibold text-rs-white transition-colors hover:border-rs-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .site-main {
+    @apply pt-20 lg:pt-24;
+  }
+
+  .site-footer {
+    @apply relative z-10 pb-24 md:pb-8;
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-dispatch {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .chat-trigger {
+    bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .chat-panel {
+    bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 13rem);
+    overflow-y: auto;
+  }
+
+  @screen md {
+    .site-footer { padding-bottom: 2rem; }
+    .chat-trigger { bottom: 1.5rem; }
+    .chat-panel { bottom: 6rem; }
   }
 }
 
 @layer utilities {
-  .text-glow {
-    text-shadow: 0 0 20px rgba(196, 30, 30, 0.5);
+  .text-glow { text-shadow: 0 0 20px rgb(217 27 36 / 35%); }
+  .gold-glow { text-shadow: 0 0 20px rgb(244 245 247 / 24%); }
+  .text-film, .text-film-warm, .text-film-red { @apply text-rs-white; }
+  .text-film-silver { @apply text-rs-gray; }
+
+  .liquid-glass, .liquid-glass-strong {
+    @apply border border-white/15 bg-rs-dark;
   }
-  .gold-glow {
-    text-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
-  }
-  /* Film gradient text — cinematic color flow */
-  .text-film {
-    background: linear-gradient(135deg, #f5f5f5 0%, #c9a84c 30%, #f5f5f5 60%, #a0a0b0 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .text-film-warm {
-    background: linear-gradient(135deg, #fff8e7 0%, #c9a84c 40%, #f5f5f5 70%, #ddb868 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .text-film-red {
-    background: linear-gradient(135deg, #f5f5f5 0%, #c41e1e 40%, #e03030 60%, #f5f5f5 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .text-film-silver {
-    background: linear-gradient(135deg, #e8e8ec 0%, #b0b0c0 30%, #f0f0f5 60%, #a0a0b0 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .liquid-glass {
-    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
-    backdrop-filter: blur(20px) saturate(1.2);
-    -webkit-backdrop-filter: blur(20px) saturate(1.2);
-    border: 1px solid rgba(255,255,255,0.08);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.1),
-      0 8px 32px rgba(0,0,0,0.3);
-  }
-  .liquid-glass-strong {
-    background: linear-gradient(135deg, rgba(200,200,210,0.1) 0%, rgba(160,160,175,0.05) 50%, rgba(200,200,210,0.08) 100%);
-    backdrop-filter: blur(30px) saturate(1.4);
-    -webkit-backdrop-filter: blur(30px) saturate(1.4);
-    border: 1px solid rgba(220,220,230,0.12);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.15),
-      inset 0 -1px 0 rgba(0,0,0,0.1),
-      0 12px 40px rgba(0,0,0,0.4);
-  }
+
   .liquid-glass-hover:hover {
-    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 100%);
-    border-color: rgba(255,255,255,0.15);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.15),
-      0 12px 40px rgba(0,0,0,0.4);
-  }
-
-  .logo-shine {
-    display: block;
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .logo-shine::after {
-    content: '';
-    position: absolute;
-    top: -25%;
-    bottom: -25%;
-    left: -55%;
-    z-index: 20;
-    width: 28%;
-    transform: skewX(-18deg);
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.58), transparent);
-    mix-blend-mode: screen;
-    animation: logo-shine-sweep 5.5s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  @keyframes logo-shine-sweep {
-    0%, 35% { left: -55%; opacity: 0; }
-    52% { opacity: 0.95; }
-    72%, 100% { left: 125%; opacity: 0; }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-shine::after {
-    animation: none;
-    opacity: 0;
+    @apply border-rs-red/60;
   }
 }

@@ -1,29 +1,28 @@
-# R7 Roadside
+# R7 Roadside Assistance
 
-R7 Roadside provides 24/7 emergency roadside assistance in Houston, Texas.
+R7 Roadside Assistance provides 24/7 emergency roadside assistance in Houston, Texas.
 
 ## Primary Service Area
 
-Houston, TX and nearby communities in Harris County, Fort Bend County, and Montgomery County.
+Houston, Humble, and nearby communities in Harris County, Fort Bend County, and Montgomery County.
 
 ## Core Services
 
-- Towing
-- Jump start service
-- Vehicle lockout service
-- Tire change with spare
-- Mobile tire replacement
-- Tire repair
-- Fuel delivery
-- Battery help and mobile battery replacement
-- Stripped lug nut help
-- Winch out support
+- Jump Start Service
+- Mobile Battery Replacement
+- Tire Change
+- Tire Repair
+- Mobile Tire Replacement
+- Lug Nut Removal
+- Lockout Services
+- Fuel Delivery
 
 ## Important URLs
 
 - Home: https://www.r7roadside.com/
 - Book service: https://www.r7roadside.com/book
 - Services: https://www.r7roadside.com/services
+- Service areas: https://www.r7roadside.com/service-areas
 - Pricing: https://www.r7roadside.com/plans-pricing
 - FAQ: https://www.r7roadside.com/faqs
 - Contact: https://www.r7roadside.com/contact
@@ -32,4 +31,4 @@ Houston, TX and nearby communities in Harris County, Fort Bend County, and Montg
 
 Primary dispatch: (346) 446-7304
 
-R7 Roadside is roadside assistance, not emergency medical or police response. For dangerous or life-threatening situations, call 911 first.
+R7 Roadside Assistance is roadside assistance, not emergency medical or police response. For dangerous or life-threatening situations, call 911 first.

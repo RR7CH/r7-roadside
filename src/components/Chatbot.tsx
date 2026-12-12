@@ -1,3 +1,4 @@
+import { brandName, dispatchNumber, dispatchTel } from '../data/brand'
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, X, Send, Phone, MapPin, Wrench } from 'lucide-react'
@@ -15,16 +16,16 @@ const QUICK_REPLIES = [
 ]
 
 const BOT_RESPONSES: Record<string, string> = {
-  'tire change': 'We can change your flat tire in about 15 minutes. Our mobile tire replacement service starts at $75. What\'s your location?',
-  'jump start': 'Dead battery? We\'ll get you running in minutes. Jump starts start at $55. We can also replace your battery on-site. Where are you located?',
-  'lockout': 'Locked out? Our damage-free lockout service starts at $60. We can unlock any make/model. What\'s your location?',
-  'my location': 'Click the "Use my location" button on our map section, or tell us your intersection/address and we\'ll give you an ETA.',
-  'tow': 'We offer emergency towing starting at $75. Local and long-distance available. Flatbed and wheel-lift trucks. What\'s your location?',
-  'fuel': 'Ran out of gas? We\'ll deliver enough to get you to the nearest station. Fuel delivery starts at $50. Where are you?',
-  'price': 'Our pricing: Tire Change $75 | Jump Start $55 | Lockout $60 | Fuel $50 | Towing $75 | Winching $95. We price match any lower quote!',
-  'hours': 'We\'re open 24/7/365. Accidents don\'t sleep and neither do we. Call (346) 446-7304 anytime.',
-  'phone': 'Call us now at (346) 446-7304 or (346) 273-1662. Both lines are open 24/7.',
-  'default': 'I can help with tire changes, jump starts, lockouts, fuel delivery, towing, and winching. What service do you need? Or call (346) 446-7304 for immediate dispatch.',
+  'tire change': 'We can install a usable spare. If you do not have one, ask dispatch about mobile tire replacement.',
+  'jump start': 'We can help with a jump start or check mobile battery replacement availability.',
+  lockout: 'For lockout help, call dispatch with your location and vehicle year, make, and model.',
+  'my location': 'Have your street address, cross streets, or highway exit ready so dispatch can estimate arrival time.',
+  tow: 'Call dispatch to ask about towing availability and get a quote.',
+  fuel: 'Dispatch can check fuel delivery availability for your location and fuel type.',
+  price: 'Dispatch confirms pricing before sending a technician. Your quote depends on the service and location.',
+  hours: 'Roadside dispatch is open 24/7.',
+  phone: 'Use the tap-to-call button below for 24/7 dispatch.',
+  default: 'I can help you find the right tire, battery, lockout, or fuel service. What do you need?',
 }
 
 function getBotResponse(input: string): string {
@@ -38,7 +39,7 @@ function getBotResponse(input: string): string {
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'bot', text: 'Hey! I\'m R7 Roadside Assistant. Need a hand? I can help you get service fast — tire changes, jump starts, lockouts, fuel delivery, and more. What do you need?' },
+    { role: 'bot', text: `Welcome to ${brandName}. What roadside service do you need?` },
   ])
   const [input, setInput] = useState('')
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -71,7 +72,7 @@ export default function Chatbot() {
         aria-label={open ? 'Close R7 roadside chat' : 'Open R7 roadside chat'}
         aria-expanded={open}
         aria-controls="r7-chat-panel"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-rs-red hover:bg-rs-red-light rounded-full flex items-center justify-center shadow-lg shadow-rs-red/30 transition-colors"
+        className="chat-trigger fixed right-6 z-50 w-14 h-14 bg-rs-red hover:bg-rs-red-light rounded-full flex items-center justify-center shadow-lg shadow-rs-red/30 transition-colors"
       >
         {open ? <X className="text-white" size={24} /> : <MessageCircle className="text-white" size={24} />}
       </motion.button>
@@ -85,10 +86,10 @@ export default function Chatbot() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[calc(100vw-48px)] bg-rs-dark border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+            className="chat-panel fixed right-6 z-50 w-[360px] max-w-[calc(100vw-48px)] bg-rs-dark border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-rs-red p-4 flex items-center gap-3">
+            <div className="border-b border-rs-red/60 bg-rs-black p-4 flex items-center gap-3">
               <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
                 <MessageCircle className="text-white" size={20} />
               </div>
@@ -113,7 +114,7 @@ export default function Chatbot() {
                   <div
                     className={`max-w-[80%] px-4 py-2.5 rounded-2xl text-sm ${
                       m.role === 'user'
-                        ? 'bg-rs-red text-white rounded-br-md'
+                        ? 'border border-rs-red/45 bg-rs-black text-rs-white rounded-br-md'
                         : 'bg-rs-black text-rs-white border border-white/10 rounded-bl-md'
                     }`}
                   >
@@ -159,11 +160,11 @@ export default function Chatbot() {
 
             {/* Call CTA */}
             <a
-              href="tel:+13464467304"
-              className="flex items-center justify-center gap-2 bg-rs-black border-t border-white/5 py-2 text-xs text-rs-gray hover:text-rs-white transition-colors"
+              href={dispatchTel}
+              className="call-cta gap-2 px-5 text-xl"
             >
               <Phone size={12} />
-              Need help now? Call (346) 446-7304
+              Need help now? Call {dispatchNumber}
             </a>
           </motion.div>
         )}

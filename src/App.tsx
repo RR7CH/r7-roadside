@@ -36,7 +36,7 @@ function cleanPath(pathname: string) {
 
 function resolveRoute(pathname: string): Route {
   const path = cleanPath(pathname)
-  const slug = path.replace(/^\//, '')
+  const slug = path === '/faq' ? 'faqs' : path.replace(/^\//, '')
 
   if (path === '/') return { kind: 'home' }
   if (path === '/book') return { kind: 'book' }
@@ -85,34 +85,11 @@ function App({ initialPathname }: AppProps) {
 
   return (
     <div className="min-h-screen text-rs-white overflow-x-hidden relative">
-      <div className="fixed inset-0 z-0">
-        <div className="absolute inset-0 bg-[#050505]" />
-        <div
-          className="absolute inset-0 bg-[url('/hero-houston.webp')] bg-cover bg-bottom"
-          style={{ opacity: 0.46, filter: 'saturate(1.08) contrast(1.12) brightness(1.18)' }}
-        />
-        <div
-          className="absolute inset-0 animate-gradient-sweep"
-          style={{
-            background: 'radial-gradient(ellipse 80% 50% at 50% 120%, rgba(196,30,30,0.15) 0%, transparent 70%)',
-          }}
-        />
-        <style>{`
-          @keyframes gradient-sweep {
-            0%, 100% { opacity: 0.6; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.05); }
-          }
-          .animate-gradient-sweep {
-            animation: gradient-sweep 8s ease-in-out infinite;
-          }
-        `}</style>
-      </div>
-
-      <main className="relative z-10" id="main-content">
-        <Navbar />
+      <Navbar />
+      <main className="site-main relative z-10" id="main-content">
         <RouteContent route={route} />
-        <Footer />
       </main>
+      <Footer />
 
       <Chatbot />
       <StickyCallBar />

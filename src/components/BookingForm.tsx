@@ -1,16 +1,10 @@
+import { dispatchNumber, dispatchTel } from '../data/brand'
 import { useRef, useState, type FormEvent } from 'react'
 import { AlertCircle, CheckCircle, Send } from 'lucide-react'
+import { coreServiceLinks } from '../data/siteLinks'
 import { trackBookingError, trackBookingInquiry, trackEvent } from '../utils/analytics'
 
-const serviceOptions = [
-  'Towing',
-  'Jump Start',
-  'Lockout',
-  'Tire Change',
-  'Fuel Delivery',
-  'Winch Out',
-  'Other',
-]
+const serviceOptions = [...coreServiceLinks.map(({ label }) => label), 'Towing', 'Winch Out', 'Other']
 
 const initialForm = {
   fullName: '',
@@ -66,7 +60,7 @@ export default function BookingForm({ source, className = '', submitLabel = 'Boo
       page_path: window.location.pathname,
     })
 
-    const webhookUrl = import.meta.env.VITE_ZAPIER_WEBHOOK_URL?.trim()
+    const webhookUrl = import.meta.env.VITE_ZAPIER_WEBHOOK_URL?.trim() || '/api/lead'
     if (!webhookUrl) {
       setStatus('error')
       trackBookingError(source)
@@ -109,17 +103,17 @@ export default function BookingForm({ source, className = '', submitLabel = 'Boo
       <div
         role="status"
         aria-live="polite"
-        className={`liquid-glass border border-rs-gold/30 rounded-xl p-8 text-center ${className}`}
+        className={`liquid-glass border border-rs-red/30 rounded-xl p-8 text-center ${className}`}
       >
-        <CheckCircle className="mx-auto mb-4 text-rs-gold" size={48} />
+        <CheckCircle className="mx-auto mb-4 text-rs-white" size={48} />
         <h3 className="font-heading text-2xl text-rs-white">Booking Request Received</h3>
         <p className="mx-auto mt-3 max-w-xl text-rs-white/70">
-          R7 has your roadside details. For the fastest dispatch confirmation, call (346) 446-7304 now.
+          R7 has your roadside details. For the fastest dispatch confirmation, <a href={dispatchTel} className="underline">call {dispatchNumber}</a>.
         </p>
         <button
           type="button"
           onClick={() => setStatus('idle')}
-          className="mt-5 text-sm font-bold text-rs-gold underline-offset-4 hover:text-rs-gold-light hover:underline"
+          className="mt-5 text-sm font-bold text-rs-white underline-offset-4 hover:text-rs-white hover:underline"
         >
           Submit another request
         </button>
@@ -139,10 +133,10 @@ export default function BookingForm({ source, className = '', submitLabel = 'Boo
         {status === 'error' && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-lg border border-rs-red/25 bg-rs-red/10 p-3 text-sm font-bold text-rs-red"
+            className="flex items-start gap-2 rounded-lg border border-rs-red/25 bg-rs-red/10 p-3 text-sm font-bold text-rs-white"
           >
             <AlertCircle className="mt-0.5 shrink-0" size={16} />
-            Form delivery is not confirmed. Please call (346) 446-7304 for immediate roadside help.
+            <p>Form delivery is not confirmed. Please <a className="underline" href={dispatchTel}>call {dispatchNumber}</a> for immediate roadside help.</p>
           </div>
         )}
 
@@ -256,8 +250,7 @@ export default function BookingForm({ source, className = '', submitLabel = 'Boo
         </button>
 
         <p className="text-center text-xs leading-relaxed text-rs-white/54">
-          For dangerous or life-threatening situations, call 911 first. For fastest roadside response, call
-          (346) 446-7304.
+          For dangerous or life-threatening situations, call 911 first. For the fastest roadside response, <a className="underline" href={dispatchTel}>call {dispatchNumber}</a>.
         </p>
       </div>
     </form>

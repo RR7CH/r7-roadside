@@ -1,120 +1,69 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Phone, Menu, X } from 'lucide-react'
+import { useState } from 'react'
+import { Menu, Phone, X } from 'lucide-react'
+import { brandMark, brandName, dispatchNumber, dispatchTel } from '../data/brand'
+
+const links = [
+  { label: 'Services', href: '/services' },
+  { label: 'Service Areas', href: '/service-areas' },
+  { label: 'FAQ', href: '/faqs' },
+  { label: 'About', href: '/about-us' },
+  { label: 'Contact', href: '/contact' },
+]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const links = [
-    { label: 'Book', href: '/book' },
-    { label: 'Services', href: '/services' },
-    { label: 'Pricing', href: '/plans-pricing' },
-    { label: 'Coverage', href: '/#coverage' },
-    { label: 'FAQ', href: '/faqs' },
-    { label: 'Reviews', href: '/#reviews' },
-    { label: 'Contact', href: '/contact' },
-  ]
-
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      aria-label="Main navigation"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-rs-black/95 backdrop-blur-md border-b border-rs-red/20' : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-28 lg:h-36">
-          <a href="/" className="flex items-center gap-3 group relative" aria-label="R7 Roadside home">
-            <div className="relative logo-nav-container">
-              <div className="absolute inset-0 blur-xl opacity-60 bg-rs-red/40 rounded-full scale-150" />
-              <div className="relative z-10 logo-shine rounded-xl">
-                <img
-                  src="/r7-logo.webp"
-                  alt="R7 Roadside"
-                  width="704"
-                  height="1521"
-                  decoding="async"
-                  className="h-40 lg:h-48 w-auto object-contain drop-shadow-[0_0_15px_rgba(196,30,30,0.7)] group-hover:drop-shadow-[0_0_25px_rgba(196,30,30,1)] transition-all duration-300"
-                />
-              </div>
-            </div>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-rs-red/45 bg-rs-black">
+      <nav aria-label="Main navigation" className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between gap-2 lg:h-24">
+          <a href="/" className="flex min-w-0 shrink items-center gap-2" aria-label={`${brandName} home`}>
+            <img
+              src={brandMark}
+              alt=""
+              width={386}
+              height={326}
+              className="h-9 w-9 shrink-0 rounded border border-rs-red/60 bg-rs-dark object-contain p-1 sm:h-12 sm:w-12"
+            />
+            <span className="font-heading text-sm font-extrabold uppercase leading-none sm:text-xl">
+              R7 Roadside<br className="sm:hidden" /> Assistance
+            </span>
           </a>
 
-          <div className="hidden lg:flex items-center gap-8">
-            {links.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                className="text-sm font-medium text-rs-gray hover:text-film transition-colors uppercase tracking-widest"
-              >
-                {l.label}
+          <div className="hidden items-center gap-5 lg:flex xl:gap-8">
+            {links.map(({ label, href }) => (
+              <a key={href} href={href} className="whitespace-nowrap text-sm font-semibold text-rs-white hover:underline">
+                {label}
               </a>
             ))}
           </div>
 
-          <div className="hidden lg:flex items-center gap-4">
-            <a
-              href="tel:+13464467304"
-              className="flex items-center gap-2 bg-rs-red hover:bg-rs-red-light text-white px-5 py-2.5 rounded font-semibold text-sm transition-colors"
-            >
-              <Phone size={16} />
-              Call R7 Now
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+            <a href={dispatchTel} aria-label={`Call Now: ${dispatchNumber}`} className="call-cta gap-1.5 px-2.5 text-base leading-none sm:px-5 sm:text-xl">
+              <Phone size={15} aria-hidden="true" />
+              <span><span className="block text-xs leading-none sm:inline sm:text-inherit">Call Now: </span>{dispatchNumber}</span>
             </a>
+            <button
+              type="button"
+              className="grid h-11 w-10 place-items-center text-rs-white lg:hidden"
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            >
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
           </div>
-
-          <button
-            className="lg:hidden text-rs-white"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            aria-label="Toggle navigation menu"
-          >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
         </div>
-      </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-rs-dark border-t border-rs-red/20"
-          >
-            <div className="px-4 py-4 space-y-3">
-              {links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block text-rs-gray hover:text-film py-2 uppercase tracking-widest text-sm"
-                >
-                  {l.label}
-                </a>
-              ))}
-              <a
-                href="tel:+13464467304"
-                className="flex items-center justify-center gap-2 bg-rs-red text-white px-5 py-3 rounded font-semibold mt-4"
-              >
-                <Phone size={16} />
-                (346) 446-7304
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+        <div id="mobile-menu" hidden={!mobileOpen} className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/15 py-2 lg:hidden">
+          {[...links, { label: 'Book', href: '/book' }, { label: 'Pricing', href: '/plans-pricing' }].map(({ label, href }) => (
+            <a key={href} href={href} className="block px-2 py-3 text-sm font-semibold text-rs-white hover:underline">
+              {label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
   )
 }

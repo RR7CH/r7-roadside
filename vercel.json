@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/faq", "destination": "/faqs", "permanent": true },
     { "source": "/battery-change", "destination": "/mobile-battery", "permanent": true },
     { "source": "/lockout-sevices", "destination": "/lockout-services", "permanent": true },
     { "source": "/car-unlocking-services", "destination": "/lockout-services", "permanent": true },

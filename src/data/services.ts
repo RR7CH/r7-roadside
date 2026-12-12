@@ -1,3 +1,5 @@
+import { coreServiceLinks } from './siteLinks'
+
 export type ServiceIcon = 'air' | 'battery' | 'fuel' | 'key' | 'tire' | 'truck' | 'wrench'
 
 export type ServicePage = {
@@ -30,7 +32,7 @@ export const servicePages: ServicePage[] = [
     sitelinkText: 'Mobile Tire',
     sitelinkDescription1: 'New or used tire delivered',
     sitelinkDescription2: 'Roadside installation 24/7',
-    metaTitle: 'Mobile Tire Replacement Houston | 24/7 R7 Roadside',
+    metaTitle: 'Mobile Tire Replacement Houston | R7 Roadside Assistance',
     metaDescription:
       'Mobile tire replacement in Houston. R7 can source a new or used tire and install it at your roadside, home, or work location.',
     h1: 'Mobile Tire Replacement in Houston',
@@ -59,12 +61,12 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'mobile-battery',
     aliases: ['battery-change'],
-    navLabel: 'Mobile Battery',
+    navLabel: 'Mobile Battery Replacement',
     cardTitle: 'MOBILE BATTERY REPLACEMENT',
     sitelinkText: 'Mobile Battery',
     sitelinkDescription1: 'Battery delivered to you',
     sitelinkDescription2: 'Install at home or roadside',
-    metaTitle: 'Mobile Battery Replacement Houston | 24/7 R7 Roadside',
+    metaTitle: 'Houston Mobile Battery Service | R7 Roadside Assistance',
     metaDescription:
       'Mobile battery delivery and installation in Houston. R7 brings battery help to your home, office, or roadside location with 24/7 dispatch.',
     h1: 'Mobile Battery Replacement in Houston',
@@ -97,7 +99,7 @@ export const servicePages: ServicePage[] = [
     sitelinkText: 'Car Battery',
     sitelinkDescription1: 'Replace dead car batteries',
     sitelinkDescription2: 'Delivered and installed',
-    metaTitle: 'Car Battery Replacement Houston | 24/7 R7 Roadside',
+    metaTitle: 'Car Battery Replacement Houston | R7 Roadside Assistance',
     metaDescription:
       'Car battery replacement service in Houston. R7 helps with dead batteries, battery delivery, and installation at your location.',
     h1: 'Car Battery Replacement Service',
@@ -131,10 +133,10 @@ export const servicePages: ServicePage[] = [
     sitelinkText: 'Car Lockout',
     sitelinkDescription1: 'Locked keys in your car',
     sitelinkDescription2: 'Damage-free roadside help',
-    metaTitle: 'Emergency Car Lockout Service Houston | R7 Roadside',
+    metaTitle: 'Houston Vehicle Lockout Services | R7 Roadside Assistance',
     metaDescription:
       'Car lockout service in Houston from R7 provides fast, damage-conscious vehicle unlocking day or night. Call 24/7 for roadside dispatch.',
-    h1: 'Car Lockout Service in Houston',
+    h1: 'Lockout Services in Houston',
     summary:
       'Keys locked inside the vehicle? R7 provides vehicle unlocking service with damage-conscious procedures and fast local dispatch.',
     intro:
@@ -161,14 +163,14 @@ export const servicePages: ServicePage[] = [
     slug: 'tire-change',
     aliases: ['flat-tire-change'],
     navLabel: 'Tire Change',
-    cardTitle: 'TIRE CHANGE WITH SPARE',
+    cardTitle: 'TIRE CHANGE',
     sitelinkText: 'Tire Change',
     sitelinkDescription1: 'Spare tire installed fast',
     sitelinkDescription2: 'Flat tire roadside service',
-    metaTitle: 'Flat Tire Change Houston | 24/7 R7 Roadside Service',
+    metaTitle: 'Houston Flat Tire Change Service | R7 Roadside Assistance',
     metaDescription:
       'Flat tire change service in Houston. R7 installs your spare tire and helps get you moving again when you have a usable spare.',
-    h1: 'Flat Tire Change with Spare',
+    h1: 'Tire Change in Houston',
     summary:
       'If you have a usable spare tire, R7 can come to your location and install it so you do not have to handle the roadside risk yourself.',
     intro:
@@ -200,7 +202,7 @@ export const servicePages: ServicePage[] = [
     sitelinkText: 'Tire Repair',
     sitelinkDescription1: 'Nail and plug repair help',
     sitelinkDescription2: 'Roadside tire assistance',
-    metaTitle: 'Roadside Tire Repair Service Houston | 24/7 R7 Roadside',
+    metaTitle: 'Houston Roadside Tire Repair | R7 Roadside Assistance',
     metaDescription:
       'Roadside tire repair in Houston for eligible punctures. R7 can help with plug service, spare install, or replacement options.',
     h1: 'Roadside Tire Repair in Houston',
@@ -229,12 +231,12 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'jump-start',
     aliases: ['jumpstarts', 'jump-start-service'],
-    navLabel: 'Jump Start',
+    navLabel: 'Jump Start Service',
     cardTitle: 'JUMP START SERVICE',
     sitelinkText: 'Jump Start',
     sitelinkDescription1: 'Dead battery jump service',
     sitelinkDescription2: '12V roadside battery help',
-    metaTitle: 'Jump Start Service Houston | 24/7 R7 Roadside Help',
+    metaTitle: '24/7 Jump Start Service Houston | R7 Roadside Assistance',
     metaDescription:
       'Dead battery in Houston? R7 provides jump start service for cars and light-duty vehicles, with 24/7 dispatch availability.',
     h1: 'Jump Start Service in Houston',
@@ -269,7 +271,7 @@ export const servicePages: ServicePage[] = [
     sitelinkText: 'Heavy Jump',
     sitelinkDescription1: 'Truck and fleet jump help',
     sitelinkDescription2: '12V and 24V support',
-    metaTitle: 'Heavy Duty Jumpstart Service Houston | 24/7 R7 Roadside',
+    metaTitle: 'Heavy Duty Jumpstart Houston | R7 Roadside Assistance',
     metaDescription:
       'Heavy-duty jumpstart service in Houston for work trucks, fleet vehicles, and 12V or 24V systems when equipment is available.',
     h1: 'Heavy Duty Jumpstart Service',
@@ -304,7 +306,7 @@ export const servicePages: ServicePage[] = [
     sitelinkText: 'Fuel Delivery',
     sitelinkDescription1: 'Ran out of gas nearby',
     sitelinkDescription2: 'Fuel delivered 24/7',
-    metaTitle: 'Emergency Fuel Delivery Houston | 24/7 R7 Roadside',
+    metaTitle: 'Houston Emergency Fuel Delivery | R7 Roadside Assistance',
     metaDescription:
       'Fuel delivery in Houston from R7 brings enough gas to help you reach the nearest station. Call our 24/7 roadside dispatch day or night.',
     h1: 'Fuel Delivery Service in Houston',
@@ -339,7 +341,7 @@ export const servicePages: ServicePage[] = [
     sitelinkText: 'Air Delivery',
     sitelinkDescription1: 'Low tire air support',
     sitelinkDescription2: 'Roadside tire help',
-    metaTitle: 'Tire Air Delivery Service Houston | R7 Roadside Help',
+    metaTitle: 'Tire Air Delivery in Houston | R7 Roadside Assistance',
     metaDescription:
       'Air delivery service for low tires in Houston. R7 can help with tire air, flat tire service, repair, or replacement options.',
     h1: 'Air Delivery Services for Tires',
@@ -369,15 +371,15 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'stripped-lug-nut-removal',
     aliases: ['lug-nut-removal'],
-    navLabel: 'Stripped Lug Nut Removal',
-    cardTitle: 'STRIPPED LUG NUT REMOVAL',
+    navLabel: 'Lug Nut Removal',
+    cardTitle: 'LUG NUT REMOVAL',
     sitelinkText: 'Lug Nut Help',
     sitelinkDescription1: 'Stripped lug nut removal',
     sitelinkDescription2: 'Specialty roadside tools',
-    metaTitle: 'Stripped Lug Nut Removal Houston | R7 Roadside Help',
+    metaTitle: 'Lug Nut Removal in Houston | R7 Roadside Assistance',
     metaDescription:
       'Stripped lug nut removal in Houston. R7 helps when a flat tire cannot be changed because a lug nut is stripped or damaged.',
-    h1: 'Stripped Lug Nut Removal',
+    h1: 'Lug Nut Removal in Houston',
     summary:
       'When a flat tire cannot be removed because a lug nut is stripped, swollen, or damaged, R7 can send specialty removal help.',
     intro:
@@ -422,3 +424,6 @@ export function getServiceBySlug(slug: string) {
 export function servicePath(service: ServicePage) {
   return `/${service.slug}`
 }
+
+export const coreServicePages = coreServiceLinks.map(({ slug }) => servicePages.find((service) => service.slug === slug)!)
+export const specialtyServicePages = servicePages.filter(({ slug }) => !coreServiceLinks.some((service) => service.slug === slug))

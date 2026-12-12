@@ -1,0 +1,5 @@
+export const brandName = 'R7 Roadside Assistance'
+export const dispatchNumber = '(346) 446-7304'
+export const dispatchTel = 'tel:+13464467304'
+export const dispatchSms = 'sms:+13464467304'
+export const brandMark = '/r7-road-loop.webp'

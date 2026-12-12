@@ -57,10 +57,10 @@ export default function Reviews() {
         <div className="mb-14 text-center">
           <span className="text-film-red text-sm font-semibold uppercase tracking-[0.3em]">Testimonials</span>
           <h2 className="font-heading text-4xl sm:text-6xl mt-3 mb-4 text-film">WHAT OUR CUSTOMERS SAY</h2>
-          <div className="mx-auto mt-5 flex max-w-max flex-wrap items-center justify-center gap-3 rounded-xl border border-rs-gold/20 bg-rs-gold/10 px-5 py-3 text-sm font-bold text-rs-white">
-            <span className="flex items-center gap-1 text-rs-gold">
+          <div className="mx-auto mt-5 flex max-w-max flex-wrap items-center justify-center gap-3 rounded-xl border border-rs-red/20 bg-rs-dark px-5 py-3 text-sm font-bold text-rs-white">
+            <span className="flex items-center gap-1 text-rs-white">
               {Array.from({ length: 5 }).map((_, index) => (
-                <Star key={index} className="fill-rs-gold text-rs-gold" size={16} />
+                <Star key={index} className="fill-rs-white text-rs-white" size={16} />
               ))}
             </span>
             <span>{averageRating.toFixed(1)} average rating</span>
@@ -71,7 +71,7 @@ export default function Reviews() {
             href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex text-sm font-black uppercase tracking-[0.16em] text-rs-gold transition-colors hover:text-rs-gold-light hover:underline"
+            className="mt-5 inline-flex text-sm font-black uppercase tracking-[0.16em] text-rs-white transition-colors hover:text-rs-white hover:underline"
           >
             Read more reviews on Google
           </a>
@@ -79,8 +79,8 @@ export default function Reviews() {
       </div>
 
       <div className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#050505] to-transparent sm:w-32" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#050505] to-transparent sm:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-rs-black to-transparent sm:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-rs-black to-transparent sm:w-32" />
         <div className="animate-marquee flex flex-nowrap">
           {marqueeReviews.map((review, index) => (
             <article
@@ -96,7 +96,7 @@ export default function Reviews() {
                 {Array.from({ length: review.rating }).map((_, starIndex) => (
                   <Star
                     key={starIndex}
-                    className="fill-rs-gold text-rs-gold"
+                    className="fill-rs-white text-rs-white"
                     size={14}
                     aria-hidden="true"
                   />
@@ -110,7 +110,7 @@ export default function Reviews() {
                   <div className="font-heading text-sm text-film">{review.name}</div>
                   <div className="text-xs text-film-silver">{review.location}</div>
                 </div>
-                <span className="rounded bg-rs-red/10 px-2 py-1 text-xs font-bold text-rs-red">
+                <span className="rounded bg-rs-red/10 px-2 py-1 text-xs font-bold text-rs-white">
                   {review.service}
                 </span>
               </div>
