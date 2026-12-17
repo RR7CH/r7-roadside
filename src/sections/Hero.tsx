@@ -88,17 +88,17 @@ export default function Hero() {
       <div className="absolute inset-0 z-[1]" aria-hidden="true">
         <div
           className="absolute inset-0 bg-[url('/hero-houston.webp')] bg-cover bg-[center_32%]"
-          style={{ opacity: 1, filter: 'brightness(1.2) saturate(1.12) contrast(1.05)' }}
+          style={{ opacity: 1, filter: 'brightness(1.35) saturate(1.15) contrast(1.05)' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/78 via-[#050505]/38 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/20 via-transparent via-80% to-[#1A1D23]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/35 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent via-88% to-[#1A1D23]" />
       </div>
       <div className="relative z-10 mx-auto grid lg:min-h-[calc(100svh-6rem)] max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.02fr_0.78fr] lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.65 }}
-          className="max-w-3xl"
+          className="max-w-3xl rounded-2xl bg-black/45 p-5 backdrop-blur-[3px] sm:p-7"
         >
           <div className="mb-7 inline-flex items-center gap-3 rounded-lg border border-rs-red/35 bg-rs-red/15 px-4 py-3 text-sm font-bold uppercase tracking-[0.16em] text-rs-white shadow-[0_18px_50px_rgba(196,30,30,0.18)]">
             <span className="relative flex h-3 w-3">
