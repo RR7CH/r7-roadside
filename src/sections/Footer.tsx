@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="mb-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <a href="/" className="mb-4 inline-flex items-center gap-3 font-heading text-xl font-extrabold">
-              <img src={brandMark} alt="" width={386} height={326} loading="lazy" className="h-12 w-12 rounded border border-rs-red/60 bg-rs-dark object-contain p-1.5" />
+              <img src={brandMark} alt="" width={480} height={269} loading="lazy" className="h-12 w-auto rounded border border-rs-red/60 bg-rs-dark object-cover shadow-[0_0_14px_rgba(217,27,36,0.55)]" />
               {brandName}
             </a>
             <p className="text-sm leading-relaxed text-rs-gray">
