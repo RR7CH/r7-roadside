@@ -1,3 +1,4 @@
+import RoadLine from '../components/RoadLine'
 import Hero from '../sections/Hero'
 import LeadForm from '../sections/LeadForm'
 import Reviews from '../sections/Reviews'
@@ -10,6 +11,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <RoadLine />
       <Services />
       <WhyUs />
       <Reviews />
