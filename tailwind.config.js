@@ -7,14 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        'rs-black': '#0D0E10',
-        'rs-dark': '#16181D',
+        'rs-black': '#1A1D23',
+        'rs-dark': '#262A32',
         'rs-red': '#D91B24',
         'rs-red-light': '#B91720',
         'rs-gold': '#FACC15',
         'rs-gold-light': '#FDE272',
         'rs-white': '#F4F5F7',
-        'rs-gray': '#8E959E',
+        'rs-gray': '#A9B0B9',
       },
       fontFamily: {
         'heading': ['"Barlow Condensed"', 'sans-serif'],

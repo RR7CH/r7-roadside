@@ -88,10 +88,10 @@ export default function Hero() {
       <div className="absolute inset-0 z-[1]" aria-hidden="true">
         <div
           className="absolute inset-0 bg-[url('/hero-houston.webp')] bg-cover bg-[center_32%]"
-          style={{ opacity: 0.95, filter: 'saturate(1.12) contrast(1.08)' }}
+          style={{ opacity: 1, filter: 'brightness(1.2) saturate(1.12) contrast(1.05)' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/90 via-[#050505]/55 to-[#050505]/10" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/35 via-transparent via-75% to-[#050505]/90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/78 via-[#050505]/38 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/20 via-transparent via-80% to-[#1A1D23]" />
       </div>
       <div className="relative z-10 mx-auto grid lg:min-h-[calc(100svh-6rem)] max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.02fr_0.78fr] lg:px-8">
         <motion.div
