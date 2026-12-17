@@ -1,4 +1,5 @@
 import Hero from '../sections/Hero'
+import JobVideos from '../sections/JobVideos'
 import LeadForm from '../sections/LeadForm'
 import Reviews from '../sections/Reviews'
 import ServiceArea from '../sections/ServiceArea'
@@ -11,6 +12,7 @@ export default function HomePage() {
     <>
       <Hero />
       <Services />
+      <JobVideos />
       <WhyUs />
       <Reviews />
       <WebsitePackages />
