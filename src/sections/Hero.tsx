@@ -87,11 +87,11 @@ export default function Hero() {
     <section ref={ref} className="relative overflow-hidden border-b border-rs-red/30 bg-gradient-to-br from-rs-dark to-rs-black">
       <div className="absolute inset-0 z-[1]" aria-hidden="true">
         <div
-          className="absolute inset-0 bg-[url('/hero-houston.webp')] bg-cover bg-bottom"
-          style={{ opacity: 0.62, filter: 'saturate(1.1) contrast(1.1)' }}
+          className="absolute inset-0 bg-[url('/hero-houston.webp')] bg-cover bg-[center_32%]"
+          style={{ opacity: 0.95, filter: 'saturate(1.12) contrast(1.08)' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/92 via-[#050505]/62 to-[#050505]/18" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/38 via-transparent to-[#050505]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/90 via-[#050505]/55 to-[#050505]/10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/35 via-transparent via-75% to-[#050505]/90" />
       </div>
       <div className="relative z-10 mx-auto grid lg:min-h-[calc(100svh-6rem)] max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.02fr_0.78fr] lg:px-8">
         <motion.div
@@ -139,7 +139,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.65, delay: 0.12 }}
-          className="rounded-xl border border-white/12 bg-rs-dark p-5 shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl sm:p-7"
+          className="rounded-xl border border-white/12 bg-rs-dark/80 p-5 shadow-[0_28px_90px_rgba(0,0,0,0.48)] backdrop-blur-xl sm:p-7"
         >
           <div className="mb-6 flex items-start justify-between gap-4">
             <div>
