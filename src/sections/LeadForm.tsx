@@ -9,7 +9,7 @@ export default function LeadForm() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="contact" className="py-24 relative">
+    <section id="contact" className="relative overflow-hidden bg-gradient-to-b from-rs-black via-[#3a1215] to-rs-black py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}

@@ -21,9 +21,9 @@ export default function Navbar() {
             <img
               src={brandMark}
               alt=""
-              width={386}
-              height={326}
-              className="h-9 w-9 shrink-0 rounded border border-rs-red/60 bg-rs-dark object-contain p-1 sm:h-12 sm:w-12"
+              width={480}
+              height={269}
+              className="h-9 w-auto shrink-0 rounded border border-rs-red/60 bg-rs-dark object-cover shadow-[0_0_14px_rgba(217,27,36,0.55)] sm:h-12"
             />
             <span className="font-heading text-sm font-extrabold uppercase leading-none sm:text-xl">
               R7 Roadside<br className="sm:hidden" /> Assistance
