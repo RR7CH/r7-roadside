@@ -141,7 +141,7 @@ export const servicePages: ServicePage[] = [
       'Keys locked inside the vehicle? R7 provides vehicle unlocking service with damage-conscious procedures and fast local dispatch.',
     intro:
       'Lockout calls need speed and care. R7 helps drivers regain access without forcing the door or creating unnecessary damage.',
-    price: '$75 to $150',
+    price: '$85 to $150',
     image: '/service-unlock.jpg',
     icon: 'key',
     proof: ['Damage-conscious unlock methods', 'Fast quote before dispatch', 'Service for most passenger vehicles'],
@@ -175,7 +175,7 @@ export const servicePages: ServicePage[] = [
       'If you have a usable spare tire, R7 can come to your location and install it so you do not have to handle the roadside risk yourself.',
     intro:
       'A spare-tire change is the right call when the vehicle has a good spare, the wheel can be removed, and the lug nuts are not stripped or locked without a key.',
-    price: '$75 to $100',
+    price: '$85 to $100',
     image: '/service-tire-changes.jpg',
     icon: 'tire',
     proof: ['Spare tire installation', 'Roadside safety support', 'Fast dispatch for flat tires'],
@@ -244,7 +244,7 @@ export const servicePages: ServicePage[] = [
       'Dead battery? R7 can come to your location for a jump start and help you decide if the battery needs replacement.',
     intro:
       'Jump start service is for vehicles that need battery assistance but may not need a full replacement yet. R7 handles common 12V jump start calls and can route heavy-duty requests separately.',
-    price: '$75 to $135',
+    price: '$85 to $135',
     image: '/service-jumpstart.jpg',
     icon: 'battery',
     proof: ['12V jump start support', 'Battery replacement backup', 'Fast dispatch for stranded drivers'],
@@ -314,7 +314,7 @@ export const servicePages: ServicePage[] = [
       'Ran out of gas? R7 can bring enough fuel to help you get to the closest gas station without leaving your vehicle stranded.',
     intro:
       'Fuel delivery is built for quick roadside recovery. Share your exact location, vehicle type, and fuel type so dispatch can confirm the job before arrival.',
-    price: '$75 plus fuel when applicable',
+    price: '$85 plus fuel when applicable',
     image: '/service-fuel.jpg',
     icon: 'fuel',
     proof: ['Roadside fuel delivery', 'Home, office, or freeway help', 'Quote confirmed before dispatch'],

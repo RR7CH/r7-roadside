@@ -62,7 +62,7 @@ export const infoPages: InfoPage[] = [
       {
         question: 'How much do minor roadside services cost?',
         answer:
-          'Common services like jump starts, lockouts, spare tire assistance, and fuel delivery usually start around $75 to $85 before service-specific variables.',
+          'Common services like jump starts, lockouts, spare tire assistance, and fuel delivery usually start around $85 before service-specific variables.',
       },
       {
         question: 'How much is mobile tire replacement?',
@@ -160,10 +160,10 @@ export const infoPages: InfoPage[] = [
         body:
           'Roadside pricing changes by location, vehicle type, time of day, parts, and difficulty. These ranges help customers understand the starting point before calling.',
         bullets: [
-          'Fuel delivery: commonly starts around $75',
-          'Jump starts: commonly $75 to $135',
-          'Lockout service: commonly $75 to $150',
-          'Spare tire change: commonly $75 to $100',
+          'Fuel delivery: commonly starts around $85',
+          'Jump starts: commonly $85 to $135',
+          'Lockout service: commonly $85 to $150',
+          'Spare tire change: commonly $85 to $100',
           'Tire repair: commonly $100 to $125',
           'Mobile tire replacement: service fee plus tire cost',
           'Mobile battery replacement: battery cost plus installation',

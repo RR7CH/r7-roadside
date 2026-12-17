@@ -2,7 +2,7 @@ import { dispatchTel } from '../data/brand'
 const packages = [
   {
     name: "Emergency Callout",
-    price: "$75+",
+    price: "$85+",
     subtitle: "fast help now",
     details: "For lockouts, jump starts, fuel delivery, and spare tire changes when you are stuck and need fast dispatch.",
     includes: ["24/7 phone response", "Damage-free lockout help", "Jump starts and fuel runs", "ETA confirmation"],
