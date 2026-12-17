@@ -85,6 +85,14 @@ export default function Hero() {
 
   return (
     <section ref={ref} className="relative overflow-hidden border-b border-rs-red/30 bg-gradient-to-br from-rs-dark to-rs-black">
+      <div className="absolute inset-0 z-[1]" aria-hidden="true">
+        <div
+          className="absolute inset-0 bg-[url('/hero-houston.webp')] bg-cover bg-bottom"
+          style={{ opacity: 0.62, filter: 'saturate(1.1) contrast(1.1)' }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050505]/92 via-[#050505]/62 to-[#050505]/18" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/38 via-transparent to-[#050505]" />
+      </div>
       <div className="relative z-10 mx-auto grid lg:min-h-[calc(100svh-6rem)] max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.02fr_0.78fr] lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
