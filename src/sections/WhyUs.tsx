@@ -37,8 +37,10 @@ export default function WhyUs() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-gradient-to-b from-rs-black via-[#2b1a12] to-rs-black py-24">
+      <div className="pointer-events-none absolute -left-40 top-1/3 h-[28rem] w-[28rem] rounded-full bg-rs-gold/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-rs-red/20 blur-3xl" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Stats bar */}
         <motion.div
           ref={ref}
@@ -52,9 +54,9 @@ export default function WhyUs() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={inView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: i * 0.1 }}
-              className="text-center p-6 rounded-xl liquid-glass group"
+              className="text-center p-6 rounded-xl border-t-4 border-t-rs-gold bg-gradient-to-b from-rs-red/25 to-rs-dark/80 shadow-[0_10px_30px_rgba(0,0,0,0.35)] group"
             >
-              <s.icon className="mx-auto text-rs-red mb-3 group-hover:scale-110 transition-transform" size={28} />
+              <s.icon className="mx-auto text-rs-gold mb-3 group-hover:scale-110 transition-transform" size={28} />
               <div className="font-heading text-4xl text-film mb-1">{s.value}</div>
               <div className="text-xs text-film-silver uppercase tracking-wider">{s.label}</div>
             </motion.div>
@@ -78,10 +80,10 @@ export default function WhyUs() {
               initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: 0.3 + i * 0.1 }}
-              className="flex gap-5 p-6 rounded-xl liquid-glass group"
+              className="flex gap-5 p-6 rounded-xl border-l-4 border-l-rs-red bg-rs-dark/80 shadow-[0_10px_30px_rgba(0,0,0,0.3)] group"
             >
-              <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0 bg-rs-red/10 group-hover:bg-rs-red/20 transition-colors backdrop-blur-sm border border-white/5">
-                <r.icon className="text-rs-red" size={24} />
+              <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0 bg-rs-red group-hover:bg-rs-red/80 transition-colors backdrop-blur-sm border border-white/5">
+                <r.icon className="text-white" size={24} />
               </div>
               <div>
                 <h3 className="font-heading text-xl mb-2 text-film">{r.title}</h3>

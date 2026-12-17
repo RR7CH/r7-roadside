@@ -246,7 +246,7 @@ export default function ServiceArea() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="coverage" className="py-24 relative">
+    <section id="coverage" className="relative bg-gradient-to-b from-rs-black via-[#1f2a33] to-rs-black py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}

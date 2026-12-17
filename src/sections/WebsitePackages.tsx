@@ -28,7 +28,8 @@ const monthly = ["Fleet checks", "Priority dispatch", "Review updates", "Service
 
 export default function WebsitePackages() {
   return (
-    <section id="service-packages" className="py-24 relative">
+    <section id="service-packages" className="relative overflow-hidden bg-gradient-to-b from-rs-black via-[#1f2a33] to-rs-black py-24">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-[repeating-linear-gradient(90deg,#FACC15_0_48px,transparent_48px_80px)] opacity-70" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
           <span className="text-film-red text-sm font-semibold uppercase tracking-[0.3em]">Pricing path</span>
@@ -42,7 +43,7 @@ export default function WebsitePackages() {
           {packages.map((plan) => (
             <article
               key={plan.name}
-              className={`liquid-glass liquid-glass-hover rounded-2xl p-7 border ${plan.featured ? "border-rs-red/50" : "border-white/10"}`}
+              className={`liquid-glass liquid-glass-hover rounded-2xl p-7 border ${plan.featured ? "border-rs-gold/70 shadow-[0_0_30px_rgba(250,204,21,0.18)]" : "border-white/10"}`}
             >
               {plan.featured && (
                 <span className="inline-block mb-5 rounded-full bg-rs-red/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-rs-white">
@@ -56,7 +57,7 @@ export default function WebsitePackages() {
               <ul className="mt-7 space-y-3">
                 {plan.includes.map((item) => (
                   <li key={item} className="flex gap-3 text-sm text-rs-white/85">
-                    <span className="text-rs-white">✓</span>
+                    <span className="text-rs-gold">✓</span>
                     {item}
                   </li>
                 ))}

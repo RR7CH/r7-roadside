@@ -52,7 +52,7 @@ const averageRating = reviews.reduce((total, review) => total + review.rating, 0
 
 export default function Reviews() {
   return (
-    <section id="reviews" className="relative overflow-hidden py-24">
+    <section id="reviews" className="relative overflow-hidden bg-gradient-to-b from-rs-black via-[#331417] to-rs-black py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-14 text-center">
           <span className="text-film-red text-sm font-semibold uppercase tracking-[0.3em]">Testimonials</span>
@@ -60,7 +60,7 @@ export default function Reviews() {
           <div className="mx-auto mt-5 flex max-w-max flex-wrap items-center justify-center gap-3 rounded-xl border border-rs-red/20 bg-rs-dark px-5 py-3 text-sm font-bold text-rs-white">
             <span className="flex items-center gap-1 text-rs-white">
               {Array.from({ length: 5 }).map((_, index) => (
-                <Star key={index} className="fill-rs-white text-rs-white" size={16} />
+                <Star key={index} className="fill-rs-gold text-rs-gold" size={16} />
               ))}
             </span>
             <span>{averageRating.toFixed(1)} average rating</span>
@@ -85,10 +85,10 @@ export default function Reviews() {
           {marqueeReviews.map((review, index) => (
             <article
               key={`${review.name}-${index}`}
-              className="liquid-glass relative mx-4 w-80 shrink-0 rounded-xl p-6"
+              className="relative mx-4 w-80 shrink-0 rounded-xl border-t-4 border-t-rs-red bg-rs-dark/90 p-6 shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
             >
               <Quote
-                className="absolute right-4 top-4 text-rs-red/20"
+                className="absolute right-4 top-4 text-rs-gold/30"
                 size={32}
                 aria-hidden="true"
               />
@@ -96,7 +96,7 @@ export default function Reviews() {
                 {Array.from({ length: review.rating }).map((_, starIndex) => (
                   <Star
                     key={starIndex}
-                    className="fill-rs-white text-rs-white"
+                    className="fill-rs-gold text-rs-gold"
                     size={14}
                     aria-hidden="true"
                   />
